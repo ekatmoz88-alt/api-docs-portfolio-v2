@@ -20,7 +20,7 @@ This repository brings together API specifications, documentation examples, inte
 | [Legacy SOAP API review](legacy-soap-api-review.html) · [Detailed English review](legacy-soap-api-review.en.html) | Combined contract-quality audit, SOAP integration analysis and migration considerations |
 | [UMMS SOAP client case study](umms-enterprise-soap-client.html) | Structured documentation of SOAP client and integration concepts |
 | [Portfolio landing page](index.md) | Information architecture, layout, and project navigation |
-| [CI/CD architecture and execution evidence](docs/CI-CD.md) | GitHub Actions quality gates, Jekyll build, Pages deployment, and a recorded successful run |
+| [CI/CD architecture and execution evidence](docs/CI-CD.md) | GitHub Actions quality gates, Jekyll build, Pages deployment, and a recorded successful run |\n| [Supabase technical documentation](docs/technical/README.md) | PostgreSQL schema, RLS policies, Supabase Data API, and OpenAPI 3.1 contract |
 
 ## Skills and tools
 
