@@ -42,10 +42,10 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
-      - name: Validate both OpenAPI contracts with Spectral
+      - name: Validate all three OpenAPI contracts with Spectral
         run: npm run lint:spectral
 
-      - name: Validate both OpenAPI contracts with Redocly
+      - name: Validate all three OpenAPI contracts with Redocly
         run: npm run lint:redocly
 
   build-pages:
