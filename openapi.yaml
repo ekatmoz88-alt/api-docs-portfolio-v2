@@ -77,11 +77,13 @@ paths:
               $ref: '#/components/schemas/ApiResourceCreate'
       responses:
         '201':
-          description: Resource created.
+          description: Resource created. When Prefer: return=representation is supplied, the response contains an array with the created row. Without that preference, the response body may be empty.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ApiResource'
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiResource'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
