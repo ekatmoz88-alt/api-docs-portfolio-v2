@@ -1,0 +1,231 @@
+openapi: 3.1.0
+info:
+  title: Technical Documentation API
+  version: 1.0.0
+  description: |
+    OpenAPI description of the Supabase-generated REST endpoints for
+    the public.api_resources table in the technical-documentation project.
+
+    The API is provided by Supabase PostgREST. It is not a custom Edge Function.
+servers:
+  - url: https://ajnslobbgvnsoyezboqa.supabase.co/rest/v1
+    description: Supabase Data API
+tags:
+  - name: Resources
+    description: Operations on API resource records.
+paths:
+  /api_resources:
+    get:
+      tags: [Resources]
+      summary: List resources
+      operationId: listApiResources
+      description: |
+        Returns rows visible under the table's SELECT policy.
+        The current policy allows the anon and authenticated roles to read all rows.
+      security:
+        - publishableApiKey: []
+      parameters:
+        - name: select
+          in: query
+          required: false
+          description: PostgREST projection of columns to return.
+          schema:
+            type: string
+          example: id,name,description,category,owner_id,created_at,updated_at
+        - name: category
+          in: query
+          required: false
+          description: PostgREST equality filter for the category column.
+          schema:
+            type: string
+          example: eq.documentation
+        - name: order
+          in: query
+          required: false
+          description: PostgREST ordering expression.
+          schema:
+            type: string
+          example: created_at.desc
+      responses:
+        '200':
+          description: Resources visible to the requesting role.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiResource'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      tags: [Resources]
+      summary: Create a resource
+      operationId: createApiResource
+      description: |
+        Creates a resource for the authenticated user. The owner_id value must
+        match the UUID of the user represented by the access token.
+      security:
+        - publishableApiKey: []
+          bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PreferRepresentation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiResourceCreate'
+      responses:
+        '201':
+          description: Resource created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResource'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags: [Resources]
+      summary: Update a resource
+      operationId: updateApiResource
+      description: |
+        Updates the row selected by the id filter. The row must belong to the
+        authenticated user. The UPDATE policy also checks the resulting owner_id.
+      security:
+        - publishableApiKey: []
+          bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceIdFilter'
+        - $ref: '#/components/parameters/PreferRepresentation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApiResourceUpdate'
+      responses:
+        '200':
+          description: Updated resource when representation is requested.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApiResource'
+        '204':
+          description: Update completed without a returned representation.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    delete:
+      tags: [Resources]
+      summary: Delete a resource
+      operationId: deleteApiResource
+      description: Deletes the row selected by the id filter when it belongs to the authenticated user.
+      security:
+        - publishableApiKey: []
+          bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceIdFilter'
+      responses:
+        '204':
+          description: Delete completed.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  securitySchemes:
+    publishableApiKey:
+      type: apiKey
+      in: header
+      name: apikey
+      description: Supabase publishable key. Never use a secret or service-role key in a public client.
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase Auth access token for the signed-in user.
+  parameters:
+    ResourceIdFilter:
+      name: id
+      in: query
+      required: true
+      description: PostgREST equality filter for the resource UUID.
+      schema:
+        type: string
+        pattern: '^eq\.[0-9a-fA-F-]{36}$'
+      example: eq.00000000-0000-4000-8000-000000000001
+    PreferRepresentation:
+      name: Prefer
+      in: header
+      required: false
+      description: Ask PostgREST to return the affected row representation.
+      schema:
+        type: string
+        enum: [return=representation]
+      example: return=representation
+  schemas:
+    ApiResource:
+      type: object
+      required: [id, name, category, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+        description:
+          type: [string, 'null']
+        category:
+          type: string
+          default: example
+        owner_id:
+          type: [string, 'null']
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    ApiResourceCreate:
+      type: object
+      required: [name, owner_id]
+      properties:
+        name:
+          type: string
+        description:
+          type: [string, 'null']
+        category:
+          type: string
+          default: example
+        owner_id:
+          type: string
+          format: uuid
+          description: Must equal the authenticated user's UUID.
+    ApiResourceUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+        description:
+          type: [string, 'null']
+        category:
+          type: string
+        owner_id:
+          type: string
+          format: uuid
+          description: Must remain equal to the authenticated user's UUID.
+  responses:
+    BadRequest:
+      description: The request is invalid. The exact error payload is generated by PostgREST.
+    Unauthorized:
+      description: Authentication is missing or invalid for the requested operation.
