@@ -6,8 +6,8 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "lint:spectral": "spectral lint --ruleset .spectral.yaml --fail-severity error openapi/openapi.yaml && spectral lint --ruleset .spectral.yaml --fail-severity error openapi/navigation-api.yaml",
-    "lint:redocly": "redocly lint openapi/openapi.yaml && redocly lint openapi/navigation-api.yaml",
+    "lint:spectral": "spectral lint --ruleset .spectral.yaml --fail-severity error openapi/openapi.yaml && spectral lint --ruleset .spectral.yaml --fail-severity error openapi/navigation-api.yaml && spectral lint --ruleset .spectral.yaml --fail-severity error openapi.yaml",
+    "lint:redocly": "redocly lint openapi/openapi.yaml && redocly lint openapi/navigation-api.yaml && redocly lint openapi.yaml",
     "lint:openapi": "npm run lint:spectral && npm run lint:redocly"
   },
   "devDependencies": {
