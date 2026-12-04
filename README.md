@@ -34,7 +34,7 @@ This repository brings together API specifications, documentation examples, inte
 
 ## Documentation workflow
 
-A GitHub Actions workflow is configured to install dependencies, audit npm packages, validate all three OpenAPI specifications with Spectral and Redocly, build the Jekyll site, and deploy GitHub Pages from the `main` branch. A successful execution of all configured jobs is recorded in [GitHub Actions Run #71](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/44823680824) (20 November 2026).
+A GitHub Actions workflow is configured to install dependencies, audit npm packages, validate both OpenAPI specifications with Spectral and Redocly, build the Jekyll site, and deploy GitHub Pages from the `main` branch. A successful execution of all configured jobs is recorded in [GitHub Actions Run #71](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/44823680824) (20 November 2026).
 
 The current workflow does not include automated unit, integration, or end-to-end API tests. See the [CI/CD architecture and execution evidence](docs/CI-CD.md) for scope and evidence boundaries.
 
