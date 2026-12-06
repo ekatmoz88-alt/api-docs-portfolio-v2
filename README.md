@@ -38,6 +38,21 @@ A GitHub Actions workflow is configured to install dependencies, audit npm packa
 
 The current workflow does not include automated unit, integration, or end-to-end API tests. See the [CI/CD architecture and execution evidence](docs/CI-CD.md) for scope and evidence boundaries.
 
+## Testing scope and access limitations
+
+The original enterprise SOAP/UMMS environments and their production services are closed or are not available for authorized testing in this public portfolio. Therefore, live end-to-end testing against those original systems is not performed and must not be claimed.
+
+The following checks remain within the available public scope:
+
+- static validation of published OpenAPI contracts with Spectral and Redocly;
+- documentation build and link/structure checks included in the repository workflow;
+- review of available SOAP WSDL/proxy fragments and documented contract evidence;
+- local compilation or client-construction checks against a deliberately local test endpoint, where explicitly recorded.
+
+These checks do not prove connectivity to, successful execution against, or current behavior of the original enterprise SOAP services.
+
+The deployed sample Orders API is a separate, accessible demonstration service. Its own controlled checks must not be conflated with testing of the closed enterprise SOAP systems.
+
 ## Deployed Orders API
 
 - Base URL: `https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api`
@@ -65,6 +80,6 @@ The Orders API is a real deployed service implemented as a Supabase Edge Functio
 
 ## Related portfolio example
 
-The [Technical Writing Portfolio](https://github.com/ekatmoz88-alt/technical-writing-portfolio) is a separate documentation case study built around an independent sample Orders API contract. It demonstrates API reference design, developer onboarding, error handling, webhook workflows, documentation QA, and Docs-as-Code practices.
+The [Technical Writing Portfolio](https://ekatmoz88-alt.github.io/technical-writing-portfolio/) is a separate documentation case study built around an independent sample Orders API contract. It demonstrates API reference design, developer onboarding, error handling, webhook workflows, documentation QA, and Docs-as-Code practices.
 
 Its sample contract is not the contract implemented by the deployed Supabase Orders API in this repository. The two repositories demonstrate different API documentation scenarios; their endpoints, authentication flows, webhook capabilities, and implementation details must not be treated as interchangeable.
