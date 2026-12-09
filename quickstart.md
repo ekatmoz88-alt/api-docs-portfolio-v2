@@ -154,8 +154,9 @@ Example:
 
 ## 8. OpenAPI reference
 
-See the [OpenAPI 3.1 specification]({{ '/openapi/openapi.yaml' | relative_url }}) for the complete contract, request schemas, responses, and authentication requirements.
+Explore the [interactive API reference (Redoc)]({{ '/openapi/' | relative_url }}) or inspect the raw [OpenAPI 3.1 YAML specification]({{ '/openapi/openapi.yaml' | relative_url }}) for the complete contract, request schemas, responses, and authentication requirements.
 
 ---
 
 *Environment note: this API is deployed on Supabase for controlled testing and portfolio access. Do not submit real customer, payment, or confidential business data.*
+
