@@ -7,6 +7,9 @@ info:
     the public.api_resources table in the technical-documentation project.
 
     The API is provided by Supabase PostgREST. It is not a custom Edge Function.
+  contact:
+    name: Kate Motsar
+    url: https://github.com
 servers:
   - url: https://ajnslobbgvnsoyezboqa.supabase.co/rest/v1
     description: Supabase Data API
@@ -77,16 +80,15 @@ paths:
               $ref: '#/components/schemas/ApiResourceCreate'
       responses:
         '201':
-          description: >
-            Resource created. When Prefer: return=representation is supplied,
-            the response contains an array with the created row. Without that
-            preference, the response body may be empty.
+          description: Created resource when representation is requested.
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/ApiResource'
+        '204':
+          description: Creation completed without a returned representation.
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -96,8 +98,7 @@ paths:
       summary: Update a resource
       operationId: updateApiResource
       description: |
-        Updates the row selected by the id filter. The row must belong to the
-        authenticated user. The UPDATE policy also checks the resulting owner_id.
+        Updates the row selected by the id filter when it belongs to the authenticated user.
       security:
         - publishableApiKey: []
           bearerAuth: []
