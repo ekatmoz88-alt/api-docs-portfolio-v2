@@ -8,10 +8,14 @@ info:
   contact:
     name: Kate Motsar
     url: https://github.com
+  license:
+    name: MIT
 
 servers:
   - url: http://192.168.10.1
     description: Local Vehicle Middleware Gateway (ICAS3 core)
+
+security: []
 
 tags:
   - name: Places
@@ -64,6 +68,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/PlaceResultObject'
+        '400':
+          description: Invalid spatial positioning constraint or malformed search payload.
 
   /guidance/drivingContexts/activeRoute:
     put:
@@ -97,6 +103,8 @@ paths:
                     type: string
                     enum: [idle, in-motion, panning]
                     example: "in-motion"
+        '400':
+          description: Invalid waypoint coordinates or malformed route context payload.
 
 webhooks:
   fuelWarningEvent:
