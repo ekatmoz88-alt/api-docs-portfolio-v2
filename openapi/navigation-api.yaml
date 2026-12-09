@@ -2,17 +2,27 @@ openapi: 3.1.0
 info:
   title: MIB3 Connected Navigation System Interface (RSI/ViWi)
   description: |
-    Automotivemiddleware layer specification for event-driven cross-domain navigation services.
+    Automotive middleware layer specification for event-driven cross-domain navigation services.
     Enforces strict real-time telemetry processing and proactive search gating over vehicle interfaces (MEB ICAS).
   version: 1.0.0
+  contact:
+    name: Kate Motsar
+    url: https://github.com
 
 servers:
-  - url: http://192.168.10
+  - url: http://192.168.10.1
     description: Local Vehicle Middleware Gateway (ICAS3 core)
+
+tags:
+  - name: Places
+    description: Proactive spatial POI search operations.
+  - name: Guidance
+    description: Active route context and waypoint manipulation.
 
 paths:
   /places/searches:
     post:
+      tags: [Places]
       summary: Initialize Proactive Sub-Route Search
       description: Triggered asynchronously by the HMI client upon receiving low fuel/energy telemetry bounds.
       operationId: postProactiveSearch
@@ -57,6 +67,7 @@ paths:
 
   /guidance/drivingContexts/activeRoute:
     put:
+      tags: [Guidance]
       summary: Inject Stopover Node / Modify Active Route Context
       description: Updates the operational engine path execution context with a selected target waypoint.
       operationId: updateActiveRoute
@@ -86,6 +97,39 @@ paths:
                     type: string
                     enum: [idle, in-motion, panning]
                     example: "in-motion"
+
+webhooks:
+  fuelWarningEvent:
+    post:
+      tags: [Guidance]
+      summary: Fuel or Energy Threshold Warning Push
+      description: Asynchronous RSI/WebSocket notification emitted when tank or battery levels breach safety bounds.
+      operationId: onFuelWarningNotification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuelWarningNotification'
+      responses:
+        '200':
+          description: Event acknowledged by HMI client.
+
+  carPositionTelemetryEvent:
+    post:
+      tags: [Guidance]
+      summary: Real-Time GNSS Car Position Telemetry Push
+      description: Continuous spatial positioning telemetry stream mapped from vehicle DBC signals.
+      operationId: onCarPositionTelemetry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CarPositionTelemetry'
+      responses:
+        '200':
+          description: Telemetry frame processed.
 
 components:
   schemas:
@@ -122,7 +166,6 @@ components:
               format: double
               example: 13.404954
 
-    # Схемы для WebSocket/RSI асинхронных уведомлений и данных телеметрии
     FuelWarningNotification:
       type: object
       description: Asynchronous middleware push event fired when tank/battery thresholds breach safety boundaries.
