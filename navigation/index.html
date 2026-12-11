@@ -9,7 +9,8 @@ permalink: /navigation/
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navigation API Specification</title>
+  <meta name="description" content="Navigation API reference rendered from the version-controlled OpenAPI 3.1 source.">
+  <title>Navigation API Reference</title>
   <style>
     body { margin: 0; padding: 0; }
     .page-nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 18px; align-items: center; padding: 12px 18px; background: #455a64; font: 14px/1.4 Arial, sans-serif; }
@@ -20,8 +21,10 @@ permalink: /navigation/
 <body>
   <nav class="page-nav" aria-label="Navigation API links">
     <a href="{{ '/' | relative_url }}">API documentation home</a>
-    <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">OpenAPI YAML source</a>
-    <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml">GitHub source</a>
+    <a href="{{ '/' | relative_url }}#rest">REST API cards</a>
+    <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">OpenAPI source</a>
+    <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
+    <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2" target="_blank" rel="noopener noreferrer">Docs-as-Code repository ↗</a>
   </nav>
   <redoc spec-url="{{ '/openapi/navigation-api.yaml' | relative_url }}"></redoc>
   <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.0/bundles/redoc.standalone.js"></script>
