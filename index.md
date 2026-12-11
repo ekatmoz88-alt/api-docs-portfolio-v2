@@ -267,11 +267,13 @@ permalink: /
             </div>
           </article>
           <article class="card">
-            <div class="card-top"><span class="card-icon">API</span><span class="card-type">Additional contract</span></div>
+            <div class="card-top"><span class="card-icon">API</span><span class="card-type">OpenAPI 3.1 · Docs-as-Code</span></div>
             <h3>Navigation API</h3>
-            <p>Отдельная спецификация OpenAPI 3.1 для интерфейсов навигационного сценария: поисковые запросы, обновление активного маршрута и структуры данных результатов.</p>
+            <p>Отдельный API-контракт OpenAPI 3.1. Интерактивная документация, исходная YAML-спецификация и история изменений доступны из одной карточки.</p>
             <div class="card-links">
-              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml" target="_blank" rel="noopener noreferrer">OpenAPI YAML ↗</a>
+              <a href="{{ '/navigation/' | relative_url }}">API reference →</a>
+              <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">YAML source ↗</a>
+              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
               <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2" target="_blank" rel="noopener noreferrer">Repository ↗</a>
             </div>
           </article>
