@@ -1,0 +1,29 @@
+---
+layout: null
+title: Navigation API Specification
+permalink: /navigation/
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation API Specification</title>
+  <style>
+    body { margin: 0; padding: 0; }
+    .page-nav { position: sticky; top: 0; z-index: 10; display: flex; gap: 18px; align-items: center; padding: 12px 18px; background: #455a64; font: 14px/1.4 Arial, sans-serif; }
+    .page-nav a { color: #fff; text-decoration: none; }
+    .page-nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="page-nav" aria-label="Navigation API links">
+    <a href="{{ '/' | relative_url }}">API documentation home</a>
+    <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">OpenAPI YAML source</a>
+    <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml">GitHub source</a>
+  </nav>
+  <redoc spec-url="{{ '/openapi/navigation-api.yaml' | relative_url }}"></redoc>
+  <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.0/bundles/redoc.standalone.js"></script>
+</body>
+</html>
