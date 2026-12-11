@@ -261,9 +261,10 @@ permalink: /
             <h3>Orders API</h3>
             <p>REST API на Supabase Edge Function. Контракт описывает получение списка заказов, создание заказа и получение заказа по идентификатору. Аутентификация — Supabase Auth; доступ к данным ограничен владельцем записи.</p>
             <div class="card-links">
-              <a href="{{ '/openapi/' | relative_url }}">OpenAPI reference →</a>
+              <a href="{{ '/openapi/' | relative_url }}">API reference →</a>
               <a href="{{ '/quickstart/' | relative_url }}">Quickstart →</a>
-              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/openapi.yaml" target="_blank" rel="noopener noreferrer">YAML contract ↗</a>
+              <a href="{{ '/openapi/openapi.yaml' | relative_url }}">OpenAPI source ↗</a>
+              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/openapi.yaml" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
             </div>
           </article>
           <article class="card">
@@ -272,9 +273,9 @@ permalink: /
             <p>Отдельный API-контракт OpenAPI 3.1. Интерактивная документация, исходная YAML-спецификация и история изменений доступны из одной карточки.</p>
             <div class="card-links">
               <a href="{{ '/navigation/' | relative_url }}">API reference →</a>
-              <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">YAML source ↗</a>
+              <a href="{{ '/openapi/navigation-api.yaml' | relative_url }}">OpenAPI source ↗</a>
               <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/openapi/navigation-api.yaml" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
-              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2" target="_blank" rel="noopener noreferrer">Docs-as-Code repository ↗</a>
             </div>
           </article>
         </div>
