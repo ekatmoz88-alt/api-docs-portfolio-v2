@@ -91,6 +91,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Validate examples against OpenAPI 3.1 schemas
         run: npm run validate:examples
+      - name: Run validator regression tests
+        run: npm run test:validator
 
   smoke-get-only:
     name: Orders API Read-only Authentication Smoke Test
