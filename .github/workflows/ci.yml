@@ -1,4 +1,5 @@
 name: Documentation CI and GitHub Pages
+# Required checks are evidence gates; build-pages depends on all of them.
 
 on:
   pull_request:
