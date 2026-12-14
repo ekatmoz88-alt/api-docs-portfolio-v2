@@ -34,7 +34,7 @@
 - **Сайт:** Jekyll, HTML, CSS, GitHub Pages
 - **Автоматизация:** GitHub Actions, Node.js, npm
 
-Для GitHub Actions настроен workflow, который устанавливает зависимости, выполняет аудит npm-пакетов, проверяет обе OpenAPI-спецификации через Spectral и Redocly, собирает сайт на Jekyll и публикует GitHub Pages из ветки `main`. Успешное выполнение всех настроенных заданий зафиксировано в [GitHub Actions Run #71](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/44823680824) от 20 ноября 2026 года.
+Для GitHub Actions настроен workflow, который устанавливает зависимости, выполняет аудит npm-пакетов, проверяет все три OpenAPI-спецификации через Spectral и Redocly, собирает сайт на Jekyll и публикует GitHub Pages из ветки `main`. Успешное выполнение всех настроенных заданий зафиксировано в [GitHub Actions Run #71](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/44823680824) от 20 ноября 2026 года.
 
 Workflow проверяет inline-примеры по JSON Schema и запускает регрессионные тесты самого валидатора. GET-only smoke-тест проверяет доступность endpoint и ожидаемый ответ 401 без авторизации. Он не подтверждает успешное получение заказов с токеном и не заменяет полноценные API integration-тесты. Границы доказательств описаны в [архитектуре CI/CD](docs/CI-CD.ru.md) и [методике AI-assisted quality engineering](docs/AI-QUALITY-ENGINEERING.md).
 
