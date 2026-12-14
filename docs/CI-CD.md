@@ -87,6 +87,17 @@ There is no `continue-on-error` on these required checks. A failed or skipped re
 
 ## Execution evidence
 
+The latest verified pull-request run is [Run #104](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49193894606).
+
+- **Commit:** `2801491050974a194952cb378dcabd3d413333d3`
+- **Conclusion:** `success`
+- **Required jobs:** `quality`, `spectral-lint`, `contract-validation`, `smoke-get-only` — all successful
+- **Example validation:** 61 checked, 0 failed
+- **Validator regression tests:** 2 passed, 0 failed
+- **Runtime smoke:** HTTP 401
+- **Jekyll build:** successful
+- **Pages deployment:** skipped as expected for a pull request
+
 A workflow result is evidence only for the exact commit and configuration that ran. For each recorded run, inspect:
 
 - workflow run URL and commit SHA;
