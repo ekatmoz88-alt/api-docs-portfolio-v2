@@ -20,7 +20,8 @@ This repository brings together API specifications, documentation examples, inte
 | [Legacy SOAP API review](legacy-soap-api-review.html) · [Detailed English review](legacy-soap-api-review.en.html) | Combined contract-quality audit, SOAP integration analysis and migration considerations |
 | [UMMS SOAP client case study](umms-enterprise-soap-client.html) | Structured documentation of SOAP client and integration concepts |
 | [Portfolio landing page](index.md) | Information architecture, layout, and project navigation |
-| [CI/CD architecture and execution evidence](docs/CI-CD.md) | Independent contract, example, and runtime gates with a recorded CI run |\n| [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) | Evidence statuses, deterministic validation, human review, and publication gates |
+| [CI/CD architecture and execution evidence](docs/CI-CD.md) | Independent contract, example, and runtime gates with a recorded CI run |
+| [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) | Evidence statuses, deterministic validation, human review, and publication gates |
 | [Supabase technical documentation](docs/technical/README.md) | PostgreSQL schema, RLS policies, Supabase Data API, and OpenAPI 3.1 contract |
 
 ## Skills and tools
