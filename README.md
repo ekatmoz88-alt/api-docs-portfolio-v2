@@ -1,10 +1,10 @@
 # API Documentation Portfolio V2
 
-A technical writing portfolio demonstrating API documentation, documentation architecture, and Docs-as-Code automation.
+A documentation engineering portfolio demonstrating API contracts, evidence-based QA, and AI-assisted review methodology.
 
 **Published documentation portal:** https://ekatmoz88-alt.github.io/api-docs-portfolio-v2/
 
-**Focus:** REST APIs · OpenAPI 3.1 · API reference · SOAP case studies · Documentation QA · CI/CD
+**Focus:** REST APIs · OpenAPI 3.1 · API contract QA · AI-assisted review methodology · Docs-as-Code · CI/CD
 
 ## Project overview
 
@@ -20,14 +20,14 @@ This repository brings together API specifications, documentation examples, inte
 | [Legacy SOAP API review](legacy-soap-api-review.html) · [Detailed English review](legacy-soap-api-review.en.html) | Combined contract-quality audit, SOAP integration analysis and migration considerations |
 | [UMMS SOAP client case study](umms-enterprise-soap-client.html) | Structured documentation of SOAP client and integration concepts |
 | [Portfolio landing page](index.md) | Information architecture, layout, and project navigation |
-| [CI/CD architecture and execution evidence](docs/CI-CD.md) | GitHub Actions quality gates, Jekyll build, Pages deployment, and a recorded successful run |
+| [CI/CD architecture and execution evidence](docs/CI-CD.md) | Independent contract, example, and runtime gates with a recorded CI run |\n| [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) | Evidence statuses, deterministic validation, human review, and publication gates |
 | [Supabase technical documentation](docs/technical/README.md) | PostgreSQL schema, RLS policies, Supabase Data API, and OpenAPI 3.1 contract |
 
 ## Skills and tools
 
 - **API contracts:** OpenAPI 3.1, YAML
 - **Documentation:** Markdown, HTML, Jekyll
-- **Validation:** Redocly CLI, Spectral
+- **Validation:** Redocly CLI, Spectral, AJV 2020-12, Node.js test runner
 - **Version control:** Git, GitHub
 - **Automation:** GitHub Actions, Node.js, npm
 - **API exploration:** Postman
@@ -36,7 +36,7 @@ This repository brings together API specifications, documentation examples, inte
 
 A GitHub Actions workflow is configured to install dependencies, audit npm packages, validate both OpenAPI specifications with Spectral and Redocly, build the Jekyll site, and deploy GitHub Pages from the `main` branch. A successful execution of all configured jobs is recorded in [GitHub Actions Run #71](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/44823680824) (20 November 2026).
 
-The current workflow does not include automated unit, integration, or end-to-end API tests. See the [CI/CD architecture and execution evidence](docs/CI-CD.md) for scope and evidence boundaries.
+The workflow validates inline examples against their JSON Schemas and runs regression tests for the validator. Its GET-only smoke probe verifies endpoint reachability and the unauthenticated 401 response; it does not test authenticated business behavior or provide a full API integration suite. See the [CI/CD architecture](docs/CI-CD.md) and [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) for evidence boundaries.
 
 ## Testing scope and access limitations
 
