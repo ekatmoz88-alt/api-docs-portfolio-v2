@@ -87,9 +87,9 @@ There is no `continue-on-error` on these required checks. A failed or skipped re
 
 ## Execution evidence
 
-The latest verified pull-request run is [Run #107](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194045929).
+The latest verified pull-request run is [Run #110](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194187431).
 
-- **Commit:** `6778d45691117739f95a8f343831d451667a6ef1`
+- **Commit:** `e4d8be7e489a6393e1bcfc1617c2f2e57a7c0fe0`
 - **Conclusion:** `success`
 - **Required jobs:** `quality`, `spectral-lint`, `contract-validation`, `smoke-get-only` — all successful
 - **Example validation:** 61 checked, 0 failed
