@@ -87,9 +87,9 @@ DNS-ошибки, сетевые сбои, тайм-ауты и любой HTTP-
 
 ## Подтверждение выполнения
 
-Последний проверенный запуск для pull request: [Run #110](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194187431).
+Последний проверенный запуск для pull request: [Run #112](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194357238).
 
-- **Коммит:** `e4d8be7e489a6393e1bcfc1617c2f2e57a7c0fe0`
+- **Коммит:** `c2270cbb1de4696c8e1e8283857a85acad249ce4`
 - **Результат:** `success`
 - **Обязательные jobs:** `quality`, `spectral-lint`, `contract-validation`, `smoke-get-only` — все успешны
 - **Проверка примеров:** 61 проверен, 0 ошибок
