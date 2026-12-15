@@ -222,7 +222,7 @@ permalink: /
         <a class="sub-link" href="{{ '/openapi/' | relative_url }}">Orders API · OpenAPI</a>
         <a class="sub-link" href="{{ '/quickstart/' | relative_url }}">Orders API · Quickstart</a>
         <a class="sub-link" href="{{ '/umms-enterprise-soap-client.html' | relative_url }}">UMMS SOAP Client</a>
-        <a class="sub-link" href="{{ '/legacy-soap-api-review' | relative_url }}">Legacy SOAP Review</a>
+        <a class="sub-link" href="{{ '/legacy-soap-api-review.html' | relative_url }}">Legacy SOAP Review</a>
         <a class="sub-link" href="{{ '/legacy-soap-api-review.en.html' | relative_url }}">Legacy SOAP Review · English</a>
       </nav>
     </aside>
@@ -305,7 +305,7 @@ permalink: /
             <h3>Legacy SOAP API Review</h3>
             <p>Аналитический обзор интеграционных паттернов SOAP-сервисов, ограничений контрактного взаимодействия и вопросов совместимости при рассмотрении REST-подхода.</p>
             <div class="card-links">
-              <a href="{{ '/legacy-soap-api-review' | relative_url }}">Открыть обзор →</a>
+              <a href="{{ '/legacy-soap-api-review.html' | relative_url }}">Открыть обзор →</a>
               <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/legacy-soap-api-review.html" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
