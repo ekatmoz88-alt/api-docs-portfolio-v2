@@ -35,7 +35,7 @@ This repository brings together API specifications, documentation examples, inte
 
 ## Documentation workflow
 
-The GitHub Actions pipeline installs locked dependencies, audits npm packages, runs Spectral and Redocly over all three OpenAPI documents, validates inline examples with AJV 2020-12, executes validator regression tests, probes the Orders API with a read-only unauthenticated GET, and builds the Jekyll site. The latest verified pull-request run is [Run #112](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194357238): all required checks and the site build passed. Pages deployment was correctly skipped because the run was for a pull request.
+The GitHub Actions pipeline installs locked dependencies, audits npm packages, runs Spectral and Redocly over all three OpenAPI documents, validates inline examples with AJV 2020-12, executes validator regression tests, probes the Orders API with a read-only unauthenticated GET, and builds the Jekyll site. The latest verified pull-request run is [Run #115](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194506468): all required checks and the site build passed. Pages deployment was correctly skipped because the run was for a pull request.
 
 The workflow validates inline examples against their JSON Schemas and runs regression tests for the validator. Its GET-only smoke probe verifies endpoint reachability and the unauthenticated 401 response; it does not test authenticated business behavior or provide a full API integration suite. See the [CI/CD architecture](docs/CI-CD.md) and [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) for evidence boundaries.
 
