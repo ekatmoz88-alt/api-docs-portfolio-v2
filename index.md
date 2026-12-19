@@ -363,11 +363,11 @@ permalink: /
       <section class="section" id="stack">
         <div class="section-heading"><span class="section-index">05</span><h2>Инструменты и технологии</h2></div>
         <div class="tech-groups">
-          <div class="tech-row"><strong>API contracts</strong><span>OpenAPI 3.1, YAML, WSDL, XML, JSON</span></div>
+          <div class="tech-row"><strong>API contracts</strong><span>OpenAPI 3.1, SOAP 1.1, WSDL, XSD, YAML, XML, JSON</span></div><div class="tech-row"><strong>Code &amp; Runtimes</strong><span>C# (.NET 8), Python, Node.js, SQLite, PostgreSQL</span></div>
           <div class="tech-row"><strong>API documentation</strong><span>Redoc, Markdown, HTML</span></div>
-          <div class="tech-row"><strong>Validation</strong><span>Spectral, Redocly CLI</span></div>
+          <div class="tech-row"><strong>Validation</strong><span>Spectral, Redocly CLI, AJV 2020-12</span></div>
           <div class="tech-row"><strong>API exploration</strong><span>Postman</span></div>
-          <div class="tech-row"><strong>Docs-as-Code</strong><span>Git, GitHub, GitHub Actions, Jekyll, GitHub Pages</span></div>
+          <div class="tech-row"><strong>Docs-as-Code</strong><span>Git, GitHub, GitHub Actions, Jekyll, GitHub Pages, Vercel</span></div>
         </div>
       </section>
 
