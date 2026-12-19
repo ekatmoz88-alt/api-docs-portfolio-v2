@@ -127,11 +127,11 @@ permalink: /umms-enterprise-soap-client
 
     <div class="cards">
         <a class="card" href="https://vercel.app" target="_blank" rel="noopener noreferrer"><strong data-i18n="c1t">SOAP 1.1 Explorer ↗</strong><span data-i18n="c1d">Интерактивная отправка запросов и проверка ответа стенда</span></a>
-        <a class="card" href="https://github.com" target="_blank" rel="noopener noreferrer"><strong data-i18n="c2t">Спецификация 11 операций ↗</strong><span data-i18n="c2d">Контракт, XSD-схемы и правила порядка элементов</span></a>
-        <a class="card" href="https://github.com" target="_blank" rel="noopener noreferrer"><strong data-i18n="c3t">9 доменных моделей (.NET 8) ↗</strong><span data-i18n="c3d">Аудит Common.Data.Models.Umms и чистые DTO-записи</span></a>
+        <a class="card" href="https://github.com/ekatmoz88-alt/umms-local-stand/blob/main/docs/API.md" target="_blank" rel="noopener noreferrer"><strong data-i18n="c2t">Спецификация 11 операций ↗</strong><span data-i18n="c2d">Контракт, XSD-схемы и правила порядка элементов</span></a>
+        <a class="card" href="https://github.com/ekatmoz88-alt/umms-local-stand/blob/main/docs/domain-models.md" target="_blank" rel="noopener noreferrer"><strong data-i18n="c3t">9 доменных моделей (.NET 8) ↗</strong><span data-i18n="c3d">Аудит Common.Data.Models.Umms и чистые DTO-записи</span></a>
     </div>
     <h2 data-i18n="xmlTitle">Пример SOAP 1.1 запроса (searchPersonFile)</h2>
-    <pre>&lt;soapenv:Envelope xmlns:soapenv="http://xmlsoap.org" xmlns:np="http://fms.gov.ru"&gt;
+    <pre>&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:np="http://fms.gov.ru"&gt;
   &lt;soapenv:Body&gt;
     &lt;np:searchPersonFile&gt;
       &lt;arg0&gt;
