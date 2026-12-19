@@ -22,7 +22,6 @@ This repository brings together API specifications, documentation examples, inte
 | [Portfolio landing page](index.md) | Information architecture, layout, and project navigation |
 | [CI/CD architecture and execution evidence](docs/CI-CD.md) | GitHub Actions quality gates, Jekyll build, Pages deployment, and a recorded successful run |
 | [Supabase technical documentation](docs/technical/README.md) | PostgreSQL schema, RLS policies, Supabase Data API, and OpenAPI 3.1 contract |
-
 | [UMMS Local Stand & .NET 8 Client](https://github.com/ekatmoz88-alt/umms-local-stand) ([Live UI](https://umms-local-stand.vercel.app)) | Async .NET 8 SOAP 1.1 client, AES-256 container helper, Python mock server, and interactive DTO/scenario explorer |
 | [Territory & Descriptor Technical Docs](https://github.com/ekatmoz88-alt/territory-descriptor-unified) | System architecture, As-Built reverse engineering, SQLite/Oracle data models, and MRZ/SOAP fault audits |
 
