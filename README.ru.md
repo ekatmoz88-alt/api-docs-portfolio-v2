@@ -70,3 +70,8 @@ Orders API — реальный развёрнутый сервис на Supabas
 [Technical Writing Portfolio](https://github.com/ekatmoz88-alt/technical-writing-portfolio) — отдельный документационный кейс, построенный вокруг самостоятельного демонстрационного контракта Orders API. Он показывает проектирование API Reference, руководства разработчика, обработки ошибок, сценариев Webhooks, QA документации и Docs-as-Code.
 
 Демонстрационный контракт из Technical Writing Portfolio не является контрактом развёрнутого Supabase Orders API в этом репозитории. Два репозитория демонстрируют разные сценарии API-документирования; их эндпоинты, схемы авторизации, возможности Webhooks и детали реализации нельзя считать взаимозаменяемыми.
+
+## Дополнительные репозитории и стенды
+
+- **[UMMS Local Stand и клиент .NET 8](https://github.com/ekatmoz88-alt/umms-local-stand)** ([веб-интерфейс](https://umms-local-stand.vercel.app)) — асинхронный SOAP 1.1 клиент на C# (.NET 8), хелпер шифрования `dat.umms` (AES-256), локальный Python mock-сервер и интерактивный макет сценариев №1–№4.
+- **[Техническая документация ППО «Территория» и АРМ «Дешифратор»](https://github.com/ekatmoz88-alt/territory-descriptor-unified)** — сводная архитектура, As-Built реверс-инжиниринг, модели данных SQLite/Oracle и аудит МЧЗ/SOAP Faults.
