@@ -28,7 +28,8 @@ This repository brings together API specifications, documentation examples, inte
 
 ## Skills and tools
 
-- **API contracts:** OpenAPI 3.1, YAML
+- **API contracts:** OpenAPI 3.1, SOAP 1.1, WSDL, XSD, YAML
+- **Code & Runtimes:** C# (.NET 8), Python, Node.js, SQLite, PostgreSQL
 - **Documentation:** Markdown, HTML, Jekyll
 - **Validation:** Redocly CLI, Spectral, AJV 2020-12, Node.js test runner
 - **Version control:** Git, GitHub

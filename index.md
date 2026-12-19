@@ -309,6 +309,23 @@ permalink: /
               <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/legacy-soap-api-review.html" target="_blank" rel="noopener noreferrer">Source ↗</a>
             </div>
           </article>
+          <article class="card">
+            <div class="card-top"><span class="card-icon">.NET 8</span><span class="card-type">Live SOAP playground</span></div>
+            <h3>UMMS Local Stand &amp; .NET 8 Client</h3>
+            <p>Асинхронный SOAP 1.1 клиент на C# (.NET 8), хелпер шифрования dat.umms (AES-256), живой Python mock-эндпоинт на Vercel и интерактивные карточки Сценариев №1–№4.</p>
+            <div class="card-links">
+              <a href="https://umms-local-stand.vercel.app" target="_blank" rel="noopener noreferrer">Открыть Live UI ↗</a>
+              <a href="https://github.com/ekatmoz88-alt/umms-local-stand" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="card-icon">DOCS</span><span class="card-type">System architecture</span></div>
+            <h3>Territory &amp; Descriptor Technical Docs</h3>
+            <p>Единая архитектура ППО «Территория» и АРМ «Дешифратор»: As-Built реверс-инжиниринг, модели данных SQLite/Oracle, матрица SOAP Faults и BAML-аудит Printer.exe.</p>
+            <div class="card-links">
+              <a href="https://github.com/ekatmoz88-alt/territory-descriptor-unified" target="_blank" rel="noopener noreferrer">Открыть документацию ↗</a>
+            </div>
+          </article>
         </div>
         <div class="note">
           SOAP-кейс обезличен для публичного портфолио. Он демонстрирует документирование интеграционного взаимодействия и не раскрывает конфиденциальные сведения исходной системы.
