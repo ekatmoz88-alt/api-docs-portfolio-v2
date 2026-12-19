@@ -169,5 +169,45 @@ permalink: /legacy-soap-api-review
   <ul><li>WSDL/XSD или обезличенные схемы</li><li>Полные XML request/response-примеры</li><li>Типы, обязательность и ограничения полей</li><li>SOAP Fault и коды ошибок</li><li>Аутентификация и TLS</li><li>Quickstart, версия, changelog и sandbox при наличии</li></ul>
   <p>Подробная объединённая версия: <a href="./legacy-soap-api-review.md">Markdown review</a>.</p>
 </section>
+<script>
+document.querySelectorAll("h2").forEach((h, idx) => {
+  if (!/Контрольный список|Checklist/i.test(h.textContent)) return;
+  const ul = h.nextElementSibling;
+  if (!ul || ul.tagName !== "UL") return;
+  const isRu = document.documentElement.lang !== "en";
+  const bar = document.createElement("div");
+  bar.style.cssText = "display:flex;align-items:center;gap:12px;margin:10px 0;padding:10px 14px;background:#161b22;border:1px solid #30363d;border-radius:8px;font-size:13px";
+  const st = document.createElement("span");
+  const btn = document.createElement("button");
+  btn.textContent = isRu ? "Копировать отчёт" : "Copy report";
+  btn.style.cssText = "margin-left:auto;background:#21262d;color:#c9d1d9;border:1px solid #30363d;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit";
+  bar.append(st, btn);
+  ul.parentNode.insertBefore(bar, ul);
+  ul.style.listStyle = "none"; ul.style.paddingLeft = "0";
+  const items = [...ul.querySelectorAll("li")];
+  const upd = () => {
+    const done = items.filter(li => li.querySelector("input").checked).length;
+    st.textContent = (isRu ? "Готовность контракта: " : "Contract readiness: ") + done + " / " + items.length;
+  };
+  items.forEach((li, i) => {
+    const txt = li.textContent.trim();
+    const k = "soap_chk_" + location.pathname + "_" + idx + "_" + i;
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = localStorage.getItem(k) === "1";
+    cb.style.cssText = "margin-right:10px;accent-color:#58a6ff;transform:scale(1.15);cursor:pointer";
+    cb.onchange = () => { localStorage.setItem(k, cb.checked ? "1" : "0"); upd(); };
+    li.textContent = ""; li.style.padding = "6px 0";
+    const lb = document.createElement("label"); lb.style.cursor = "pointer";
+    lb.append(cb, txt); li.append(lb);
+  });
+  btn.onclick = () => {
+    const out = items.map(li => (li.querySelector("input").checked ? "[x] " : "[ ] ") + li.textContent.trim()).join("\n");
+    navigator.clipboard?.writeText(out);
+    btn.textContent = isRu ? "Скопировано ✓" : "Copied ✓";
+    setTimeout(() => btn.textContent = isRu ? "Копировать отчёт" : "Copy report", 1500);
+  };
+  upd();
+});
+</script>
 </body>
 </html>
