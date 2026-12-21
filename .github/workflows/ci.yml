@@ -1,5 +1,5 @@
+
 name: Documentation CI and GitHub Pages
-# Required checks are evidence gates; build-pages depends on all of them.
 
 on:
   pull_request:
@@ -43,72 +43,74 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
-      - name: Validate all three OpenAPI contracts with Spectral
+      - name: Validate OpenAPI contracts with Spectral
         run: npm run lint:spectral
 
-      - name: Validate all three OpenAPI contracts with Redocly
+      - name: Validate OpenAPI contracts with Redocly
         run: npm run lint:redocly
-
-  spectral-lint:
-    name: Standalone Spectral Validation
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24.22.2
-          cache: npm
-      - name: Pin npm version
-        run: npm install --global npm@11.19.1
-      - name: Install locked dependencies
-        run: npm ci --no-audit --no-fund
-      - name: Validate all OpenAPI contracts with Spectral
-        run: npm run lint:spectral
 
   contract-validation:
     name: OpenAPI Example Schema Validation
     runs-on: ubuntu-24.04
+
     permissions:
       contents: read
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.22.2
           cache: npm
+
       - name: Pin npm version
         run: npm install --global npm@11.19.1
+
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+
       - name: Validate examples against OpenAPI 3.1 schemas
         run: npm run validate:examples
+
       - name: Run validator regression tests
         run: npm run test:validator
 
   smoke-get-only:
     name: Orders API Read-only Authentication Smoke Test
     runs-on: ubuntu-24.04
+
     permissions:
       contents: read
+
     steps:
       - name: Probe Orders API without credentials
         env:
           ORDERS_API_URL: https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api
         run: |
           set -euo pipefail
+
           test -n "$ORDERS_API_URL"
-          status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' --connect-timeout 10 --max-time 20 --retry 2 --retry-all-errors --retry-delay 5 --request GET "$ORDERS_API_URL/orders?limit=1&offset=0")"
-          printf 'Orders API unauthenticated GET returned HTTP %s\\n' "$status"
+
+          status="$(curl \
+            --silent \
+            --show-error \
+            --output /dev/null \
+            --write-out '%{http_code}' \
+            --connect-timeout 10 \
+            --max-time 20 \
+            --retry 2 \
+            --retry-all-errors \
+            --retry-delay 5 \
+            --request GET \
+            "$ORDERS_API_URL/orders?limit=1&offset=0")"
+
+          printf 'Unauthenticated Orders API GET returned HTTP %s\n' "$status"
+
           if [ "$status" != "401" ]; then
             echo "Expected HTTP 401 from the unauthenticated Orders API probe."
             exit 1
@@ -116,12 +118,15 @@ jobs:
 
   build-pages:
     name: Build Jekyll Website
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     needs:
       - quality
-      - spectral-lint
       - contract-validation
       - smoke-get-only
+
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
     runs-on: ubuntu-24.04
 
     permissions:
@@ -135,6 +140,7 @@ jobs:
           persist-credentials: false
 
       - name: Configure GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
         with:
           enablement: true
@@ -153,8 +159,12 @@ jobs:
 
   deploy-pages:
     name: Deploy GitHub Pages
+
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: build-pages
+
+    needs:
+      - build-pages
+
     runs-on: ubuntu-24.04
 
     concurrency:
