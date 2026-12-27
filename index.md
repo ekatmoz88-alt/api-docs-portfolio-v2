@@ -1,6 +1,6 @@
 ---
 layout: null
-title: API Documentation & Integration Analysis
+title: "Системный аналитик | Верификация API и ИИ-систем"
 permalink: /
 ---
 
@@ -9,9 +9,9 @@ permalink: /
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Портфолио системного анализа и API-документации: REST, OpenAPI 3.1, SOAP, WSDL, XML, архитектура интеграций и Docs-as-Code.">
+  <meta name="description" content="Системный аналитик | Верификация API и ИИ-систем. Анализ REST/OpenAPI и SOAP/WSDL контрактов, структур данных, интеграционных сценариев и качества документации.">
   <meta name="theme-color" content="#0759c7">
-  <title>API Documentation & Integration Analysis — Kate Motsar</title>
+  <title>Системный аналитик | Верификация API и ИИ-систем — Kate Motsar</title>
   <style>
     :root {
       color-scheme: light;
@@ -229,8 +229,8 @@ permalink: /
 
     <main class="content">
       <section id="overview">
-        <div class="eyebrow">Systems analysis · API contracts · Docs-as-Code</div>
-        <h1>API Documentation <span>&</span><br>Integration Analysis</h1>
+        <div class="eyebrow">API verification · Systems analysis · AI systems QA</div>
+        <h1>Системный аналитик <span>|</span><br>Верификация API и ИИ-систем</h1>
         <p class="lead">
           Портфолио системного анализа и технической документации API.
           Спецификации REST на OpenAPI 3.1, SOAP-кейсы на основе WSDL и XML,
@@ -374,7 +374,7 @@ permalink: /
       <footer class="footer">
         <div>
           <strong>Kate Motsar</strong><br>
-          API Documentation · Systems Analysis · Docs-as-Code
+          Системный аналитик | Верификация API и ИИ-систем
         </div>
         <nav class="footer-links" aria-label="Contact links">
           <a href="https://www.linkedin.com/in/kate-motsar-b56974267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
