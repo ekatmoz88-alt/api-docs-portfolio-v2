@@ -1,78 +1,165 @@
----
-layout: default
-title: Synthetic SOAP Contract Lab
----
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A synthetic SOAP 1.1 case study showing documentation gaps, XML structure, SOAP Fault handling, and response XSD validation.">
-  <title>Synthetic SOAP Contract Lab | API Documentation Portfolio</title>
+  <meta name="description" content="Интерактивный синтетический тренажёр SOAP 1.1: XML, SOAP Fault, порядок элементов и границы XSD-валидации.">
+  <title>Лаборатория SOAP-контрактов | API Documentation Portfolio</title>
   <style>
-    :root{font-family:Inter,system-ui,sans-serif;color:#dce4ec;background:#0d1117;--panel:#161b22;--line:#30363d;--accent:#8bd5ca;--muted:#9aa8b5}
-    *{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:var(--accent)}
-    header{padding:18px max(22px,calc((100vw - 1060px)/2));background:#161b22;border-bottom:1px solid var(--line)}
-    main{max-width:1060px;margin:42px auto;padding:0 22px 70px}.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:var(--accent)}
-    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0}h2{font-size:24px;margin:34px 0 12px}p{color:#c3ccd5}
-    .notice{background:#1b2929;border:1px solid #3c625b;border-left:4px solid var(--accent);padding:16px 18px;margin:24px 0}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px}
-    table{width:100%;border-collapse:collapse;background:var(--panel)}th,td{text-align:left;padding:12px;border:1px solid var(--line);vertical-align:top}th{color:var(--accent)}
-    pre{padding:16px;overflow:auto;background:#111820;border:1px solid var(--line);border-radius:8px;color:#d7e3eb;font:13px/1.6 ui-monospace,monospace}
-    code{font-family:ui-monospace,monospace;color:#c3e8df}.links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.links a{padding:10px 14px;border:1px solid #426e62;border-radius:7px;text-decoration:none}
-    footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;margin-top:42px}
-    @media(max-width:680px){.grid{grid-template-columns:1fr}main{margin-top:24px}}
+    :root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#0d1117;color:#e6edf3;--panel:#161b22;--line:#30363d;--accent:#8bd5ca;--muted:#9aa8b5;--red:#ff7b72;--green:#7ee787;--blue:#79c0ff}
+    *{box-sizing:border-box}body{margin:0;line-height:1.6}a{color:var(--accent)}button{font:inherit}
+    .top{max-width:1120px;margin:auto;padding:20px 24px 12px}.top a{text-decoration:none;color:var(--muted);font-size:13px}
+    main{max-width:1120px;margin:12px auto 70px;padding:0 24px}.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--accent)}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.04em;margin:12px 0}h2{font-size:24px;line-height:1.2;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}
+    p{color:#c3ccd5}.lead{max-width:760px;font-size:17px}.muted{color:var(--muted)}
+    .notice{background:#1b2929;border:1px solid #3c625b;border-left:4px solid var(--accent);padding:13px 16px;margin:20px 0 30px;border-radius:6px}
+    section{margin:34px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:14px}.section-head p{max-width:540px;margin:0;font-size:13px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tab{background:#21262d;border:1px solid #3b434d;color:#c9d1d9;padding:9px 13px;border-radius:8px;cursor:pointer}.tab[aria-selected="true"]{background:#163b35;border-color:var(--accent);color:#fff}
+    .lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pane{min-width:0;background:#0b1016;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+    .pane-title{padding:9px 12px;background:#161b22;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+    pre{margin:0;padding:14px;overflow:auto;white-space:pre;font:12px/1.65 ui-monospace,SFMono-Regular,monospace;color:#d7e3eb;min-height:260px}
+    .code-line{display:block;min-height:1.65em}.code-line.error{background:rgba(255,123,114,.16);border-left:3px solid var(--red);margin-left:-14px;padding-left:11px;color:#ffd7d5}
+    .analysis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.analysis article{background:#111820;border:1px solid var(--line);border-radius:9px;padding:14px}.analysis p{margin:6px 0 0;font-size:13px}
+    .status{font:700 12px ui-monospace,monospace;color:var(--green)}.status.bad{color:var(--red)}.stand-link{display:inline-flex;margin-top:14px;padding:9px 13px;border:1px solid #426e62;border-radius:7px;text-decoration:none}
+    .anatomy{display:grid;grid-template-columns: minmax(230px,.8fr) 1.2fr;gap:16px}.nodes{display:grid;gap:8px}.node{padding:12px;text-align:left;background:#111820;color:#dce4ec;border:1px solid var(--line);border-radius:8px;cursor:pointer}.node[aria-pressed="true"]{border-color:var(--accent);background:#17302d}.node small{display:block;color:var(--muted);font-size:11px}.node-info{min-height:160px}.node-info p{margin:8px 0;font-size:14px}
+    .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{padding:10px 12px;border:1px solid var(--line);background:#111820;border-radius:8px;font:12px ui-monospace,monospace}.flow b{color:var(--accent);font-weight:500}.arrow{color:var(--muted)}
+    .footnote{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
+    @media(max-width:760px){.lab-grid,.analysis,.anatomy{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}main{padding:0 16px}.top{padding-left:16px}}
   </style>
 </head>
 <body>
-<header><a href="{{ '/' | relative_url }}">← API Documentation Portfolio</a></header>
-<main>
-  <div class="eyebrow">SYNTHETIC CASE STUDY · SOAP 1.1 · XML · XSD</div>
-  <h1>Synthetic SOAP Contract Lab</h1>
-  <p>A fictional catalog service used to demonstrate how to inspect a legacy-style SOAP contract, document missing information, and test predictable error responses without publishing customer material.</p>
+  <header class="top"><a href="{{ '/' | relative_url }}">← Портфолио документации API</a></header>
+  <main>
+    <div class="eyebrow">СИНТЕТИЧЕСКАЯ ЛАБОРАТОРИЯ · SOAP 1.1 · XML · XSD</div>
+    <h1>Инспектор SOAP-контрактов</h1>
+    <p class="lead">Мини-тренажёр системного аналитика: переключайте сценарии, находите ошибочную строку и прослеживайте, на каком этапе интеграции возникает проблема.</p>
+    <div class="notice"><b>Граница демонстрации.</b> Все операции, namespace URI, данные и ответы вымышлены. Этот блок показывает заранее подготовленные сценарии в браузере — он не отправляет SOAP-запросы и не выполняет полноценную XSD-валидацию. Это не описание реального сервиса.</div>
 
-  <div class="notice"><strong>Demonstration boundary.</strong> The service, operation names, namespace URIs, identifiers, payloads, and expected results on this page are invented. They do not describe an actual customer, product, endpoint, WSDL, proxy, or production system.</div>
+    <section id="simulator">
+      <div class="section-head"><div><div class="eyebrow">01 — ЖИВОЙ ИНСПЕКТОР</div><h2>Симулятор контракта</h2></div><p>Выберите кейс. Подсветка показывает проблемную строку, а разбор объясняет причину и способ исправления.</p></div>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Сценарии SOAP">
+          <button class="tab" role="tab" id="tab-ok" aria-controls="request-code" aria-selected="true" data-case="ok">200 OK · Валидный запрос</button>
+          <button class="tab" role="tab" id="tab-seq" aria-controls="request-code" aria-selected="false" data-case="seq">SOAP Fault · Порядок тегов</button>
+          <button class="tab" role="tab" id="tab-xml" aria-controls="request-code" aria-selected="false" data-case="xml">XML · Ошибка разбора</button>
+          <button class="tab" role="tab" id="tab-resp" aria-controls="request-code" aria-selected="false" data-case="resp">XSD · Ошибка ответа</button>
+        </div>
+        <div class="lab-grid">
+          <div class="pane"><div class="pane-title"><span>Входящий SOAP / XML</span><span id="request-label">REQUEST</span></div><pre id="request-code" aria-live="polite"></pre></div>
+          <div class="pane"><div class="pane-title"><span>Ожидаемый результат сценария</span><span id="response-status" class="status">HTTP 200 · DEMO</span></div><pre id="response-code" aria-live="polite"></pre></div>
+        </div>
+        <div class="analysis">
+          <article><div class="eyebrow">ПОЧЕМУ ПРОИЗОШЛО</div><p id="why"></p></article>
+          <article><div class="eyebrow">КАК ИСПРАВИТЬ КОНТРАКТ</div><p id="fix"></p></article>
+        </div>
+        <a class="stand-link" href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Открыть отдельный интерактивный стенд ↗</a>
+        <p class="muted" style="font-size:12px;margin-bottom:0">Ссылка открывает стенд отдельно. Передача выбранного пресета через URL пока не поддерживается самим стендом.</p>
+      </div>
+    </section>
 
-  <h2>Scenario</h2>
-  <p>A fictional application consumes a SOAP 1.1 service that provides catalog records. The initial hand-off contains only a short operation list and two partial XML samples. The analyst records the missing contract details before treating the examples as implementable documentation.</p>
+    <section>
+      <div class="section-head"><div><div class="eyebrow">02 — СТРУКТУРА СООБЩЕНИЯ</div><h2>Анатомия SOAP-конверта</h2></div><p>Нажмите на узел схемы, чтобы увидеть, где живут данные и какие детали нужно уточнять в контракте.</p></div>
+      <div class="panel anatomy">
+        <div class="nodes" role="group" aria-label="Узлы SOAP Envelope">
+          <button class="node" data-node="env" aria-pressed="true">Envelope <small>Корневой элемент SOAP 1.1</small></button>
+          <button class="node" data-node="head" aria-pressed="false">Header <small>Необязательные заголовки SOAP</small></button>
+          <button class="node" data-node="body" aria-pressed="false">Body <small>Тело запроса или ответа</small></button>
+          <button class="node" data-node="http" aria-pressed="false">HTTP headers <small>Транспортный уровень</small></button>
+          <button class="node" data-node="xsd" aria-pressed="false">XSD / targetNamespace <small>Правила структуры XML</small></button>
+        </div>
+        <article class="node-info" aria-live="polite"><div class="eyebrow" id="node-kicker">SOAP ENVELOPE</div><h3 id="node-title">Envelope — внешняя оболочка</h3><p id="node-text">Корневой элемент каждого SOAP-сообщения. Для SOAP 1.1 используется namespace http://schemas.xmlsoap.org/soap/envelope/. Префикс soap условный: важен URI, а не само имя префикса.</p></article>
+      </div>
+    </section>
 
-  <div class="grid">
-    <section class="card"><h3>Fictional operations</h3><ul><li><code>findItem</code> — retrieve a catalog item</li><li><code>updateItem</code> — submit a simulated update</li><li><code>cancelUpdate</code> — reverse a simulated update</li></ul></section>
-    <section class="card"><h3>Invented namespaces</h3><ul><li><code>urn:example:catalog:service</code></li><li><code>urn:example:catalog:data</code></li></ul></section>
-  </div>
+    <section>
+      <div class="section-head"><div><div class="eyebrow">03 — ГДЕ ВОЗНИКАЕТ ОШИБКА</div><h2>Путь проверки сообщения</h2></div><p>Слои показаны упрощённо. Реальный порядок и коды HTTP зависят от реализации сервиса и SOAP binding.</p></div>
+      <div class="panel">
+        <div class="flow" aria-label="Этапы обработки SOAP">
+          <span>HTTP <b>transport</b></span><i class="arrow">→</i><span>XML <b>parser</b></span><i class="arrow">→</i><span>SOAP <b>Envelope</b></span><i class="arrow">→</i><span>XSD <b>structure</b></span><i class="arrow">→</i><span>Business <b>logic</b></span>
+        </div>
+        <p class="muted" style="font-size:12px;margin-bottom:0">Ошибка well-formed XML возникает до XSD. Несоответствие XSD — на этапе проверки структуры. SOAP Fault и HTTP status — связанные, но не взаимозаменяемые понятия.</p>
+      </div>
+    </section>
 
-  <h2>Documentation gap analysis</h2>
-  <table><thead><tr><th>Area</th><th>Initial gap</th><th>Documentation action</th></tr></thead><tbody>
-    <tr><td>Endpoint and binding</td><td>Environment URL and SOAP binding are not listed.</td><td>Record the endpoint label, SOAP version, binding, and environment source.</td></tr>
-    <tr><td>XML structure</td><td>Element order and optionality are unclear.</td><td>Document namespace, sequence, required fields, types, and examples.</td></tr>
-    <tr><td>Errors</td><td>No fault catalogue or retry guidance.</td><td>Separate SOAP Faults from HTTP and transport failures.</td></tr>
-    <tr><td>Validation</td><td>No schema reference in the initial hand-off.</td><td>Add a synthetic XSD and test the response example against it.</td></tr>
-    <tr><td>Security</td><td>Authentication and TLS expectations are unspecified.</td><td>Mark them as questions; do not invent headers or credentials.</td></tr>
-  </tbody></table>
+    <footer class="footnote">Все примеры синтетические. Симулятор воспроизводит заранее описанные учебные случаи средствами HTML, CSS и JavaScript в браузере. Он не заменяет XML-парсер, XSD-валидатор, автоматические тесты внешнего стенда или проверку реального SOAP endpoint.</footer>
+  </main>
+  <script>
+    const soapNS="http://schemas.xmlsoap.org/soap/envelope/";
+    const cases={
+      ok:{status:"HTTP 200 · DEMO",bad:-1,request:`<soap:Envelope xmlns:soap="${soapNS}" xmlns:m="urn:example:catalog">
+  <soap:Body>
+    <m:findItem>
+      <m:itemId>DEMO-ITEM-001</m:itemId>
+      <m:includeHistory>true</m:includeHistory>
+    </m:findItem>
+  </soap:Body>
+</soap:Envelope>`,response:`<soap:Envelope xmlns:soap="${soapNS}" xmlns:m="urn:example:catalog">
+  <soap:Body>
+    <m:findItemResponse>
+      <m:itemId>DEMO-ITEM-001</m:itemId>
+      <m:status>FOUND</m:status>
+    </m:findItemResponse>
+  </soap:Body>
+</soap:Envelope>`,why:"Поля переданы в ожидаемом порядке, XML выглядит корректно сформированным. Это иллюстрация успешного сценария, а не результат обращения к серверу.",fix:"Сверить имена, namespace, типы и порядок элементов с фактическим WSDL/XSD. Для реальной проверки нужен валидатор и известная схема."},
+      seq:{status:"SOAP Fault · DEMO",bad:3,request:`<soap:Envelope xmlns:soap="${soapNS}" xmlns:m="urn:example:catalog">
+  <soap:Body>
+    <m:findItem>
+      <m:includeHistory>true</m:includeHistory>
+      <m:itemId>DEMO-ITEM-001</m:itemId>
+    </m:findItem>
+  </soap:Body>
+</soap:Envelope>`,response:`<soap:Envelope xmlns:soap="${soapNS}">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>Unexpected element: includeHistory; expected itemId</faultstring>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>`,why:"В учебной XSD для этого примера задан xs:sequence: сначала itemId, затем includeHistory. Перестановка элементов нарушает последовательность.",fix:"Проверить xs:sequence в XSD и привести XML к тому же порядку. SOAP Fault здесь — ожидаемый пример ответа; конкретный HTTP status зависит от реализации SOAP-сервиса."},
+      xml:{status:"XML parse error · DEMO",bad:3,request:`<soap:Envelope xmlns:soap="${soapNS}" xmlns:m="urn:example:catalog">
+  <soap:Body>
+    <m:findItem>
+      <m:itemId>DEMO-ITEM-001</m:itemId>
+    </m:findItem>
+  </soap:Body>
+</soap:Envelope
+`,response:`XML parser:
+  Fatal error: unclosed root element
+  Location: end of document
 
-  <h2>Synthetic SOAP request</h2>
-  <pre><code>&lt;soap:Envelope
-  xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
-  xmlns:svc="urn:example:catalog:service"
-  xmlns:data="urn:example:catalog:data"&gt;
-  &lt;soap:Body&gt;
-    &lt;svc:findItem&gt;
-      &lt;arg0&gt;
-        &lt;data:itemId&gt;DEMO-ITEM-001&lt;/data:itemId&gt;
-      &lt;/arg0&gt;
-    &lt;/svc:findItem&gt;
-  &lt;/soap:Body&gt;
-&lt;/soap:Envelope&gt;</code></pre>
+Processing stopped.
+XSD validation was not reached.`,why:"Закрывающий тег Envelope неполный. XML не является well-formed документом, поэтому разбор останавливается до проверки по XSD.",fix:"Закрыть корневой элемент как </soap:Envelope>. Сначала исправить синтаксис XML, затем проверять структуру по схеме."},
+      resp:{status:"Response XSD mismatch · DEMO",bad:-1,request:`<!-- Запрос клиента — синтетический -->
+<soap:Envelope xmlns:soap="${soapNS}" xmlns:m="urn:example:catalog">
+  <soap:Body>
+    <m:findItem>
+      <m:itemId>DEMO-ITEM-404</m:itemId>
+    </m:findItem>
+  </soap:Body>
+</soap:Envelope>`,response:`<m:findItemResponse xmlns:m="urn:example:catalog">
+  <m:itemId>DEMO-ITEM-404</m:itemId>
+  <m:status>UNKNOWN_CODE</m:status>
+</m:findItemResponse>
 
-  <h2>Verification stand</h2>
-  <p>The companion demonstration stand uses a separate fictional namespace and three synthetic operations. It shows a local Python Mock, a successful response, an invalid element-order SOAP Fault, malformed XML handling, and XSD validation of one synthetic response. It makes no claim of integration with an upstream service.</p>
-  <div class="links">
-    <a href="https://github.com/ekatmoz88-alt/legacy-soap-test-stand" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
-    <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Interactive synthetic stand ↗</a>
-  </div>
-  <p><strong>Evidence boundary:</strong> automated checks validate the fictional Mock and its local response schema only. Incoming-request XSD validation and real upstream integration are not implemented or claimed.</p>
-
-  <footer>All examples are synthetic. No customer files, production endpoints, proprietary namespaces, or personal data are included.</footer>
-</main>
+XSD expectation:
+  status = FOUND | NOT_FOUND
+  actual  = UNKNOWN_CODE
+  result  = INVALID RESPONSE`,why:"Ошибка находится в ответе поставщика: значение status не входит в допустимый набор значений учебной схемы. Это проверка ответа на стороне потребителя.",fix:"Сверить xs:enumeration или другой тип status в XSD. Не подменять неизвестное значение догадкой: зафиксировать нарушение контракта и согласовать допустимый ответ."}
+    };
+    const anatomy={
+      env:["SOAP ENVELOPE","Envelope — внешняя оболочка","Корневой элемент каждого SOAP-сообщения. Для SOAP 1.1 используется namespace http://schemas.xmlsoap.org/soap/envelope/. Префикс soap условный: важен URI, а не само имя префикса."],
+      head:["SOAP HEADER","Header — метаданные сообщения","Необязательная часть Envelope. Здесь могут находиться элементы расширений, например WS-Security. Атрибут mustUnderstand="1" указывает получателю, что обязательный заголовок должен быть понят и обработан; это не HTTP-заголовок."],
+      body:["SOAP BODY","Body — полезная нагрузка","Содержит элемент операции запроса или ответ. Имена элементов, namespace и порядок вложенных элементов должны соответствовать контракту. В SOAP 1.1 Fault размещается внутри Body."],
+      http:["HTTP TRANSPORT","HTTP headers — уровень транспорта","SOAPAction в SOAP 1.1 передаётся как HTTP-заголовок SOAPAction, а не как XML-элемент внутри Envelope. Его точное значение берут из binding/WSDL; его нельзя придумывать."],
+      xsd:["XML SCHEMA","targetNamespace и порядок элементов","targetNamespace задаёт пространство имён глобальных элементов схемы. xs:sequence требует заданный порядок; xs:choice и xs:all задают другие правила. Нужно читать реальную XSD, а не угадывать структуру." ]
+    };
+    const req=document.getElementById("request-code"),res=document.getElementById("response-code");
+    function paint(pre,source,bad){pre.replaceChildren();source.split("\n").forEach((line,i)=>{const span=document.createElement("span");span.className="code-line"+(i===bad?" error":"");span.textContent=line||" ";pre.append(span);});}
+    function selectCase(key){const item=cases[key];document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.case===key)));paint(req,item.request,item.bad);paint(res,item.response,-1);document.getElementById("response-status").textContent=item.status;document.getElementById("response-status").className="status"+(key==="ok"?"":" bad");document.getElementById("why").textContent=item.why;document.getElementById("fix").textContent=item.fix;}
+    document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>selectCase(b.dataset.case)));
+    document.querySelectorAll(".node").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".node").forEach(n=>n.setAttribute("aria-pressed",String(n===b)));const v=anatomy[b.dataset.node];document.getElementById("node-kicker").textContent=v[0];document.getElementById("node-title").textContent=v[1];document.getElementById("node-text").textContent=v[2];}));
+    selectCase("ok");
+  </script>
 </body>
 </html>
