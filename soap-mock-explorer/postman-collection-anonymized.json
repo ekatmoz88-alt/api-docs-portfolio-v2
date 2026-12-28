@@ -1,0 +1,396 @@
+{
+  "info": {
+    "_postman_id": "8d3e2f11-2a7b-4c96-8f31-202612290001",
+    "name": "Legacy SOAP Integration — Anonymized Mock Collection v2.1",
+    "description": "Anonymized SOAP 1.1 mock collection. Namespace aliases use example.test. All payloads and identifiers are synthetic; this collection does not describe or call a live service. Mock-only inferred fields are marked in XML comments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "authorize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"\""
+          },
+          {
+            "key": "x-mock-match-request-body",
+            "value": "true"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"{{wsNamespace}}\" xmlns:np=\"{{npNamespace}}\" xmlns:core=\"{{coreNamespace}}\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:authorize>\n      <arg0>\n        <in>\n          <np:certificate>{{base64Certificate}}</np:certificate>\n        </in>\n      </arg0>\n    </ws:authorize>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{soapMockUrl}}",
+        "description": "Authorize request. WSDL v1.40: arg0/in; certificate is xs:base64Binary. sessionToken/expiresAt in the example are inferred extensions."
+      },
+      "response": [
+        {
+          "name": "200 OK — Synthetic session",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"\""
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:authorize>\n      <arg0>\n        <in>\n          <np:certificate>U0lNVUxBVEVELUNFUlRJRklDQVRFLU5PVC1WQUxJRA==</np:certificate>\n        </in>\n      </arg0>\n    </ws:authorize>\n  </soap:Body>\n</soap:Envelope>"
+            },
+            "url": "{{soapMockUrl}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "xml",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\">\n  <soap:Body>\n    <ws:authorizeResponse>\n      <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n      <np:sessionToken>mock-session-7f3a9c2e6b1d4a8f</np:sessionToken>\n      <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n      <np:expiresAt>2026-12-29T20:30:00Z</np:expiresAt>\n    </ws:authorizeResponse>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+              "const responseText = pm.response.text();",
+              "pm.test(\"Response does not contain SOAP Fault\", function () { pm.expect(responseText).to.not.include(\":Fault\"); pm.expect(responseText).to.not.include(\"<Fault\"); });",
+              "const match = responseText.match(/<(?:[a-zA-Z0-9_-]+:)?sessionToken[^>]*>([^<]+)<\\/(?:[a-zA-Z0-9_-]+:)?sessionToken>/);",
+              "pm.test(\"sessionToken is present and saved\", function () { pm.expect(match, \"sessionToken not found\").to.not.be.null; pm.environment.set(\"sessionToken\", match[1].trim()); pm.execution.setNextRequest(\"getPersonCasesInfo\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "getPersonCasesInfo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"\""
+          },
+          {
+            "key": "x-mock-match-request-body",
+            "value": "true"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"{{wsNamespace}}\" xmlns:np=\"{{npNamespace}}\" xmlns:core=\"{{coreNamespace}}\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:getPersonCasesInfo>\n      <arg0>\n        <in>{{personId}}</in>\n      </arg0>\n    </ws:getPersonCasesInfo>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{soapMockUrl}}",
+        "description": "WSDL v1.40: arg0/in is an unqualified xs:string; response is return/out with GetPersonCasesInfoResponseType. Case fields follow core-types.xsd."
+      },
+      "response": [
+        {
+          "name": "200 OK — Person cases",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"\""
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:getPersonCasesInfo>\n      <arg0>\n        <in>MOCK-P-1001</in>\n      </arg0>\n    </ws:getPersonCasesInfo>\n  </soap:Body>\n</soap:Envelope>"
+            },
+            "url": "{{soapMockUrl}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "xml",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\">\n  <soap:Body>\n    <ws:getPersonCasesInfoResponse>\n      <return>\n        <out>\n          <np:personId>MOCK-P-1001</np:personId>\n          <np:declarantCaseInfo>\n            <core:id>CASE-2026-004281</core:id>\n            <core:user><core:name>Оператор тестового подразделения</core:name></core:user>\n            <core:caseType><core:type>CASE_TYPE</core:type><core:element>ISSUE_DOCUMENT</core:element><core:value>Выдача документа</core:value></core:caseType>\n            <core:subdivision><core:type>SUBDIVISION</core:type><core:element>770001</core:element><core:value>Отдел по вопросам миграции</core:value></core:subdivision>\n            <core:date>2026-12-20T10:15:00Z</core:date>\n            <core:number>770001-2026-004281</core:number>\n            <core:comments>Синтетическая запись для демонстрации SOAP-контракта</core:comments>\n            <core:caseStatus><core:type>CASE_STATUS</core:type><core:element>COMPLETED</core:element><core:value>Завершено</core:value></core:caseStatus>\n            <core:statusDate>2026-12-21T14:30:00Z</core:statusDate>\n            <core:declarant>\n              <core:person>\n                <core:personId>MOCK-P-1001</core:personId><core:lastName>ИВАНОВ</core:lastName><core:firstName>ИВАН</core:firstName><core:middleName>ИВАНОВИЧ</core:middleName><core:gender>M</core:gender><core:birthDate>1985-04-12</core:birthDate>\n                <core:citizenship><core:type>COUNTRY</core:type><core:element>643</core:element><core:value>РОССИЯ</core:value></core:citizenship>\n                <core:birthPlace><core:country><core:type>COUNTRY</core:type><core:element>643</core:element><core:value>РОССИЯ</core:value></core:country><core:place>МОСКВА</core:place></core:birthPlace>\n              </core:person>\n              <core:document>\n                <core:type><core:type>DOCUMENT_TYPE</core:type><core:element>21</core:element><core:value>Паспорт гражданина РФ</core:value></core:type>\n                <core:series>4512</core:series><core:number>654321</core:number><core:authority>ОВД района Пресненский</core:authority><core:issued>2015-04-20</core:issued><core:validFrom>2015-04-20</core:validFrom><core:validTo>2035-04-12</core:validTo>\n                <core:status><core:type>DOCUMENT_STATUS</core:type><core:element>ACTIVE</core:element><core:value>Действителен</core:value></core:status>\n              </core:document>\n              <core:entered>true</core:entered>\n            </core:declarant>\n            <core:personRole><core:type>PERSON_ROLE</core:type><core:element>APPLICANT</core:element><core:value>Заявитель</core:value></core:personRole>\n          </np:declarantCaseInfo>\n        </out>\n      </return>\n    </ws:getPersonCasesInfoResponse>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+              "const responseText = pm.response.text();",
+              "pm.test(\"Response does not contain SOAP Fault\", function () { pm.expect(responseText).to.not.include(\":Fault\"); pm.expect(responseText).to.not.include(\"<Fault\"); });",
+              "pm.test(\"Requested personId is returned\", function () { pm.expect(responseText).to.include(\"<np:personId>\" + pm.environment.get(\"personId\") + \"</np:personId>\"); });",
+              "pm.execution.setNextRequest(\"issueNewDocument\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "issueNewDocument",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"\""
+          },
+          {
+            "key": "x-mock-match-request-body",
+            "value": "true"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"{{wsNamespace}}\" xmlns:np=\"{{npNamespace}}\" xmlns:core=\"{{coreNamespace}}\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:issueNewDocument>\n      <arg0>\n        <in>\n          <np:basePdd>\n            <core:person>\n              <core:id>PERSON-DATA-1001</core:id>\n              <core:personId>{{personId}}</core:personId>\n              <core:lastName>ИВАНОВ</core:lastName>\n              <core:firstName>ИВАН</core:firstName>\n              <core:middleName>ИВАНОВИЧ</core:middleName>\n              <core:gender>M</core:gender>\n              <core:birthDate>1985-04-12</core:birthDate>\n              <core:citizenship>\n                <core:type>COUNTRY</core:type>\n                <core:element>643</core:element>\n                <core:value>РОССИЯ</core:value>\n              </core:citizenship>\n              <core:birthPlace>\n                <core:country>\n                  <core:type>COUNTRY</core:type>\n                  <core:element>643</core:element>\n                  <core:value>РОССИЯ</core:value>\n                </core:country>\n                <core:place>МОСКВА</core:place>\n              </core:birthPlace>\n            </core:person>\n            <core:document>\n              <core:id>DOC-OLD-1001</core:id>\n              <core:type>\n                <core:type>DOCUMENT_TYPE</core:type>\n                <core:element>21</core:element>\n                <core:value>Паспорт гражданина РФ</core:value>\n              </core:type>\n              <core:series>4512</core:series>\n              <core:number>654321</core:number>\n              <core:authority>ОВД района Пресненский</core:authority>\n              <core:issued>2015-04-20</core:issued>\n              <core:validFrom>2015-04-20</core:validFrom>\n              <core:validTo>2035-04-12</core:validTo>\n              <core:status>\n                <core:type>DOCUMENT_STATUS</core:type>\n                <core:element>ACTIVE</core:element>\n                <core:value>Действителен</core:value>\n              </core:status>\n            </core:document>\n            <core:entered>true</core:entered>\n          </np:basePdd>\n          <np:RPApplicationReasonId>01</np:RPApplicationReasonId>\n          <np:ApplicationPlaceId>770-001</np:ApplicationPlaceId>\n          <np:useLastAddr>true</np:useLastAddr>\n          <np:applicationDate>2026-12-29</np:applicationDate>\n          <np:decisionDate>2026-12-29</np:decisionDate>\n          <np:newDocumentSeries>4512</np:newDocumentSeries>\n          <np:newDocumentNumber>998877</np:newDocumentNumber>\n          <np:newDocumentIssuedDate>2026-12-29</np:newDocumentIssuedDate>\n          <np:factIssuedDate>2026-12-29</np:factIssuedDate>\n          <np:OfficialOrganId>770-001</np:OfficialOrganId>\n          <np:newPersonData>\n            <core:personId>{{personId}}</core:personId>\n            <core:lastName>ИВАНОВ</core:lastName>\n            <core:firstName>ИВАН</core:firstName>\n            <core:middleName>ИВАНОВИЧ</core:middleName>\n            <core:gender>M</core:gender>\n            <core:birthDate>1985-04-12</core:birthDate>\n            <core:citizenship>\n              <core:type>COUNTRY</core:type>\n              <core:element>643</core:element>\n              <core:value>РОССИЯ</core:value>\n            </core:citizenship>\n          </np:newPersonData>\n        </in>\n      </arg0>\n    </ws:issueNewDocument>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{soapMockUrl}}",
+        "description": "Request fields and order follow IssueNewDocumentRequestType in np-types.xsd. The example's documentId/status/issuedAt are inferred extensions added after the schema-defined response fields."
+      },
+      "response": [
+        {
+          "name": "200 OK — Document issued",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"\""
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:issueNewDocument>\n      <arg0>\n        <in>\n          <np:basePdd>\n            <core:person>\n              <core:id>PERSON-DATA-1001</core:id>\n              <core:personId>MOCK-P-1001</core:personId>\n              <core:lastName>ИВАНОВ</core:lastName>\n              <core:firstName>ИВАН</core:firstName>\n              <core:middleName>ИВАНОВИЧ</core:middleName>\n              <core:gender>M</core:gender>\n              <core:birthDate>1985-04-12</core:birthDate>\n              <core:citizenship>\n                <core:type>COUNTRY</core:type>\n                <core:element>643</core:element>\n                <core:value>РОССИЯ</core:value>\n              </core:citizenship>\n              <core:birthPlace>\n                <core:country>\n                  <core:type>COUNTRY</core:type>\n                  <core:element>643</core:element>\n                  <core:value>РОССИЯ</core:value>\n                </core:country>\n                <core:place>МОСКВА</core:place>\n              </core:birthPlace>\n            </core:person>\n            <core:document>\n              <core:id>DOC-OLD-1001</core:id>\n              <core:type>\n                <core:type>DOCUMENT_TYPE</core:type>\n                <core:element>21</core:element>\n                <core:value>Паспорт гражданина РФ</core:value>\n              </core:type>\n              <core:series>4512</core:series>\n              <core:number>654321</core:number>\n              <core:authority>ОВД района Пресненский</core:authority>\n              <core:issued>2015-04-20</core:issued>\n              <core:validFrom>2015-04-20</core:validFrom>\n              <core:validTo>2035-04-12</core:validTo>\n              <core:status>\n                <core:type>DOCUMENT_STATUS</core:type>\n                <core:element>ACTIVE</core:element>\n                <core:value>Действителен</core:value>\n              </core:status>\n            </core:document>\n            <core:entered>true</core:entered>\n          </np:basePdd>\n          <np:RPApplicationReasonId>01</np:RPApplicationReasonId>\n          <np:ApplicationPlaceId>770-001</np:ApplicationPlaceId>\n          <np:useLastAddr>true</np:useLastAddr>\n          <np:applicationDate>2026-12-29</np:applicationDate>\n          <np:decisionDate>2026-12-29</np:decisionDate>\n          <np:newDocumentSeries>4512</np:newDocumentSeries>\n          <np:newDocumentNumber>998877</np:newDocumentNumber>\n          <np:newDocumentIssuedDate>2026-12-29</np:newDocumentIssuedDate>\n          <np:factIssuedDate>2026-12-29</np:factIssuedDate>\n          <np:OfficialOrganId>770-001</np:OfficialOrganId>\n          <np:newPersonData>\n            <core:personId>MOCK-P-1001</core:personId>\n            <core:lastName>ИВАНОВ</core:lastName>\n            <core:firstName>ИВАН</core:firstName>\n            <core:middleName>ИВАНОВИЧ</core:middleName>\n            <core:gender>M</core:gender>\n            <core:birthDate>1985-04-12</core:birthDate>\n            <core:citizenship>\n              <core:type>COUNTRY</core:type>\n              <core:element>643</core:element>\n              <core:value>РОССИЯ</core:value>\n            </core:citizenship>\n          </np:newPersonData>\n        </in>\n      </arg0>\n    </ws:issueNewDocument>\n  </soap:Body>\n</soap:Envelope>"
+            },
+            "url": "{{soapMockUrl}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "xml",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\">\n  <soap:Body>\n    <ws:issueNewDocumentResponse>\n      <return>\n        <out>\n          <np:newPdd>\n            <core:person>\n              <core:personId>MOCK-P-1001</core:personId><core:lastName>ИВАНОВ</core:lastName><core:firstName>ИВАН</core:firstName><core:middleName>ИВАНОВИЧ</core:middleName><core:gender>M</core:gender><core:birthDate>1985-04-12</core:birthDate>\n              <core:citizenship><core:type>COUNTRY</core:type><core:element>643</core:element><core:value>РОССИЯ</core:value></core:citizenship>\n            </core:person>\n            <core:document>\n              <core:id>DOC-2026-9948102</core:id>\n              <core:type><core:type>DOCUMENT_TYPE</core:type><core:element>21</core:element><core:value>Паспорт гражданина РФ</core:value></core:type>\n              <core:series>4512</core:series><core:number>998877</core:number><core:authority>Демонстрационное подразделение</core:authority><core:issued>2026-12-29</core:issued><core:issuedFact>2026-12-29</core:issuedFact><core:validFrom>2026-12-29</core:validFrom><core:validTo>2046-12-29</core:validTo>\n              <core:status><core:type>DOCUMENT_STATUS</core:type><core:element>ACTIVE</core:element><core:value>Действителен</core:value></core:status>\n            </core:document>\n            <core:entered>true</core:entered>\n          </np:newPdd>\n          <np:issueNewPddCaseInfo>\n            <core:id>CASE-ISSUE-2026-9948102</core:id>\n            <core:user><core:name>Оператор тестового подразделения</core:name></core:user>\n            <core:caseType><core:type>CASE_TYPE</core:type><core:element>ISSUE_DOCUMENT</core:element><core:value>Выдача документа</core:value></core:caseType>\n            <core:subdivision><core:type>SUBDIVISION</core:type><core:element>770001</core:element><core:value>Отдел по вопросам миграции</core:value></core:subdivision>\n            <core:date>2026-12-29T10:20:00Z</core:date><core:number>770001-2026-9948102</core:number>\n            <core:caseStatus><core:type>CASE_STATUS</core:type><core:element>COMPLETED</core:element><core:value>Завершено</core:value></core:caseStatus>\n            <core:statusDate>2026-12-29T10:21:00Z</core:statusDate>\n          </np:issueNewPddCaseInfo>\n          <np:invalidateBasePddCaseInfo>\n            <core:id>CASE-INVALIDATE-OLD-1001</core:id>\n            <core:caseType><core:type>CASE_TYPE</core:type><core:element>INVALIDATE_OLD_DOCUMENT</core:element><core:value>Аннулирование прежнего документа</core:value></core:caseType>\n            <core:date>2026-12-29T10:20:00Z</core:date><core:caseStatus><core:type>CASE_STATUS</core:type><core:element>COMPLETED</core:element><core:value>Завершено</core:value></core:caseStatus><core:statusDate>2026-12-29T10:21:00Z</core:statusDate>\n          </np:invalidateBasePddCaseInfo>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:documentId>DOC-2026-9948102</np:documentId>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:status>ISSUED</np:status>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:issuedAt>2026-12-29T10:21:00Z</np:issuedAt>\n        </out>\n      </return>\n    </ws:issueNewDocumentResponse>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Simulated response based on actual schema. documentId is an inferred extension.",
+              "pm.test(\"Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+              "const responseText = pm.response.text();",
+              "pm.test(\"Response does not contain SOAP Fault\", function () {",
+              "    pm.expect(responseText).to.not.include(\":Fault\");",
+              "    pm.expect(responseText).to.not.include(\"<Fault\");",
+              "    pm.execution.setNextRequest(\"rollbackIssueNewDocument\");",
+              "});",
+              "const match = responseText.match(/<(?:[a-zA-Z0-9_-]+:)?documentId[^>]*>([^<]+)<\\/(?:[a-zA-Z0-9_-]+:)?documentId>/);",
+              "pm.test(\"documentId is present and saved\", function () {",
+              "    pm.expect(match, \"Тег <documentId> не найден\").to.not.be.null;",
+              "    const documentId = match[1].trim();",
+              "    if (pm.environment.name) { pm.environment.set(\"documentId\", documentId); }",
+              "    else { pm.collectionVariables.set(\"documentId\", documentId); }",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "rollbackIssueNewDocument",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8"
+          },
+          {
+            "key": "SOAPAction",
+            "value": "\"\""
+          },
+          {
+            "key": "x-mock-match-request-body",
+            "value": "true"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"{{wsNamespace}}\" xmlns:np=\"{{npNamespace}}\" xmlns:core=\"{{coreNamespace}}\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:rollbackIssueNewDocument>\n      <arg0>\n        <in>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:documentId>{{documentId}}</np:documentId>\n        </in>\n      </arg0>\n    </ws:rollbackIssueNewDocument>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{soapMockUrl}}",
+        "description": "The request's documentId is an inferred mock-routing extension; the reference XSD instead defines previousPdd/newPdd/issueNewPddCaseInfo/invalidateBasePddCaseInfo. Empty success response follows v1.40; proxy-9 differs."
+      },
+      "response": [
+        {
+          "name": "200 OK — Empty Rollback Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"\""
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:rollbackIssueNewDocument>\n      <arg0>\n        <in>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:documentId>DOC-2026-9948102</np:documentId>\n        </in>\n      </arg0>\n    </ws:rollbackIssueNewDocument>\n  </soap:Body>\n</soap:Envelope>"
+            },
+            "url": "{{soapMockUrl}}"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "xml",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\">\n  <soap:Body><ws:rollbackIssueNewDocumentResponse/></soap:Body>\n</soap:Envelope>"
+        },
+        {
+          "name": "500 SOAP Fault — Document Not Found",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              },
+              {
+                "key": "SOAPAction",
+                "value": "\"\""
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ws=\"https://schemas.example.test/soap/service\" xmlns:np=\"https://schemas.example.test/soap/np\" xmlns:core=\"https://schemas.example.test/soap/core\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <soap:Header/>\n  <soap:Body>\n    <ws:rollbackIssueNewDocument>\n      <arg0>\n        <in>\n          <!-- [INFERRED / HYPOTHETICAL]: не подтверждено контрактом, спроектировано для эмуляции -->\n          <np:documentId>DOC-INVALID-0000</np:documentId>\n        </in>\n      </arg0>\n    </ws:rollbackIssueNewDocument>\n  </soap:Body>\n</soap:Envelope>"
+            },
+            "url": "{{soapMockUrl}}"
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "xml",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "text/xml; charset=utf-8"
+            }
+          ],
+          "cookie": [],
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <soap:Fault>\n      <faultcode>soap:Client</faultcode>\n      <faultstring>Document not found</faultstring>\n      <detail>\n        <errorCode>DOCUMENT_NOT_FOUND</errorCode>\n        <documentId>DOC-INVALID-0000</documentId>\n        <message>Документ с указанным идентификатором не найден в тестовом хранилище.</message>\n      </detail>\n    </soap:Fault>\n  </soap:Body>\n</soap:Envelope>"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () { pm.response.to.have.status(200); });",
+              "const responseText = pm.response.text();",
+              "pm.test(\"Rollback response is present and has no SOAP Fault\", function () {",
+              "    pm.expect(responseText).to.include(\"rollbackIssueNewDocumentResponse\");",
+              "    pm.expect(responseText).to.not.include(\":Fault\");",
+              "});",
+              "if (pm.environment.name) { pm.environment.unset(\"documentId\"); }",
+              "else { pm.collectionVariables.unset(\"documentId\"); }",
+              "pm.execution.setNextRequest(null);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

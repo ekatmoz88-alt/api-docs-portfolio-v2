@@ -1,0 +1,57 @@
+{
+  "id": "8d3e2f11-2a7b-4c96-8f31-202612290002",
+  "name": "Legacy SOAP Mock — Anonymized",
+  "values": [
+    {
+      "key": "soapMockUrl",
+      "value": "https://<your-mock-id>.mock.pstmn.io",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "wsNamespace",
+      "value": "https://schemas.example.test/soap/service",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "npNamespace",
+      "value": "https://schemas.example.test/soap/np",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "coreNamespace",
+      "value": "https://schemas.example.test/soap/core",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "personId",
+      "value": "MOCK-P-1001",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "base64Certificate",
+      "value": "U0lNVUxBVEVELUNFUlRJRklDQVRFLU5PVC1WQUxJRA==",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "documentId",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "sessionToken",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-29T00:00:00.000Z",
+  "_postman_exported_using": "Postman/11"
+}

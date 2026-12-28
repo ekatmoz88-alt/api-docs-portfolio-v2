@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An anonymized SOAP contract explorer with schema evidence, mock strategy and a browser-side workflow simulator.">
+<meta name="theme-color" content="#455a64">
+<title>Legacy SOAP Integration — Contract Mock Explorer</title>
+<style>
+:root{color-scheme:light;--brand:#455a64;--brand-dark:#37474f;--teal:#00838f;--ink:#263238;--text:#455a64;--muted:#718096;--line:#dfe5e8;--paper:#fff;--wash:#f5f7f8;--soft:#e0f2f1;--ok:#176b50;--warn:#946200;--code:#f1f5f8;--left:238px;--right:350px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}body{margin:0;background:#f7f9fa;color:var(--text);font:13px/1.58 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8bb8f2;outline-offset:3px}
+.top{height:54px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:var(--brand);color:white;box-shadow:0 2px 6px #2632381a}.brand{display:flex;align-items:center;gap:11px;color:white;font-weight:700;letter-spacing:.02em}.mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff70;border-radius:4px;font-size:11px}.toplinks{display:flex;gap:18px}.toplinks a{color:white;font-size:12px}
+.shell{display:grid;grid-template-columns:var(--left) minmax(420px,1fr) var(--right);min-height:calc(100vh - 54px);max-width:1800px;margin:auto}
+.sidebar{position:sticky;top:54px;align-self:start;height:calc(100vh - 54px);overflow:auto;padding:22px 14px;background:#f0f3f4;border-right:1px solid var(--line)}
+.navlabel{margin:0 0 9px 9px;color:#8a98a2;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.nav{display:grid;gap:3px}.nav a{padding:7px 9px;border-radius:3px;color:#4b5c66;font-size:12px}.nav a:hover,.nav a.active{background:#e2e9eb;color:#263238;text-decoration:none}.nav .sub{padding-left:22px;font-size:11px}.nav hr{width:100%;border:0;border-top:1px solid var(--line);margin:12px 0}
+.main{min-width:0;padding:30px clamp(18px,2.4vw,38px) 60px;background:var(--paper)}.eyebrow{display:flex;align-items:center;gap:8px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";width:20px;height:2px;background:var(--teal)}h1,h2,h3{color:var(--ink);line-height:1.28}h1{font-size:clamp(25px,2.3vw,34px);font-weight:450;letter-spacing:-.03em;margin:10px 0}h2{font-size:20px;font-weight:500;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}.lead{max-width:820px;color:#5e6f79;font-size:14px}.pills{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 24px}.pill{display:inline-flex;padding:4px 8px;border:1px solid #ccd7dc;background:#f5f8f9;border-radius:3px;color:#49616d;font-size:10px;font-weight:750;letter-spacing:.02em}.pill.teal{background:#e8f5f4;border-color:#b9dedb;color:#006c72}.pill.warn{background:#fff7e6;border-color:#ead6a6;color:#815800}
+.panel{margin:24px 0;padding:18px;border:1px solid var(--line);border-radius:4px;background:white}.section{scroll-margin-top:72px;margin:34px 0}.sectionhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.num{font:700 11px ui-monospace,monospace;color:#8ba1ac}.muted{color:var(--muted)}.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.step{position:relative;padding:11px;border:1px solid var(--line);border-radius:3px;background:#fbfcfc}.step strong{display:block;color:var(--ink);font-size:11px}.step span{font-size:10px;color:var(--muted)}.step.done{border-color:#b7d9ce;background:#f3faf7}.step.done strong:before{content:"✓ ";color:var(--ok)}
+.op{border:1px solid var(--line);border-radius:4px;margin:14px 0;background:#fff;overflow:hidden}.ophead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#f7f9fa;border-bottom:1px solid var(--line)}.ophead h3{margin:0}.method{font:750 10px ui-monospace,monospace;color:#fff;background:var(--brand);padding:4px 7px;border-radius:3px}.opbody{padding:14px 15px}.opbody p{margin:0 0 10px}.mini{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:11px;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 7px;border-bottom:1px solid #e8edef}th{background:#f5f7f8;color:#52636d;font-size:10px;letter-spacing:.03em}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{font-size:.92em;color:#315b68;background:#f1f5f6;padding:1px 4px;border-radius:3px}.tag{display:inline-block;padding:3px 6px;border-radius:3px;font-size:9px;font-weight:800;white-space:nowrap}.confirmed{color:#176b50;background:#e8f5ef;border:1px solid #c5e5d4}.synthetic{color:#855b00;background:#fff5df;border:1px solid #f0dfb5}
+.diffgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.diffbox{padding:14px;border:1px solid var(--line);border-radius:4px;background:#fbfcfc}.diffbox h3{font-size:13px}.diffbox ul{padding-left:18px;margin:8px 0 0}.diffbox li{margin:6px 0;font-size:11px}.callout{padding:12px 14px;border-left:3px solid #7ba6df;background:#f4f7fa;color:#586b78;font-size:11px;margin:14px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.btn{border:1px solid var(--brand);border-radius:3px;background:var(--brand);color:#fff;padding:8px 11px;font-size:11px;font-weight:700}.btn:hover{background:var(--brand-dark)}.btn.secondary{background:#fff;color:var(--brand);border-color:#b9c9cf}.btn.secondary:hover{background:#edf3f4}.btn:disabled{opacity:.5;cursor:not-allowed}
+.right{position:sticky;top:54px;align-self:start;height:calc(100vh - 54px);overflow:auto;padding:18px 14px;background:#f4f6f7;border-left:1px solid var(--line)}.tryhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.tryhead h2{font-size:16px;margin:0}.live{font-size:9px;font-weight:800;letter-spacing:.08em;color:#176b50}.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#32a47c;margin-right:5px}.simnote{padding:9px 10px;background:#fff7e6;border:1px solid #ead6a6;border-radius:3px;color:#775900;font-size:10px;margin-bottom:12px}
+.session{border:1px solid var(--line);background:white;border-radius:4px;padding:11px;margin:10px 0}.session h3{font-size:11px;margin-bottom:8px}.kv{display:grid;grid-template-columns:84px 1fr;gap:5px;font-size:10px}.kv span:first-child{color:var(--muted)}.kv code{overflow-wrap:anywhere}.runbuttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.runbuttons .btn{width:100%;padding:8px 5px}.runbuttons .wide{grid-column:1/-1}.selectlabel{display:block;font-size:10px;font-weight:750;color:#64747d;margin:12px 0 5px}.select{width:100%;padding:8px;border:1px solid #cbd6da;border-radius:3px;background:#fff;color:var(--ink);font:11px inherit}.output{margin-top:12px}.outtitle{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;color:#52636d;margin:10px 0 5px}.xml{max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#263238;color:#e5f0f2;padding:11px;border-radius:3px;font-size:9px;line-height:1.5}.log{max-height:130px;overflow:auto;background:white;border:1px solid var(--line);border-radius:3px;padding:8px;font-size:10px}.log div{padding:3px 0;border-bottom:1px solid #f0f2f3}.log .ok{color:var(--ok)}.log .pending{color:#7b8790}.foot{padding:16px 0 0;border-top:1px solid var(--line);margin-top:38px;color:#84919a;font-size:10px}
+@media(max-width:1180px){.shell{grid-template-columns:205px minmax(380px,1fr)}.right{position:static;height:auto;grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.right>.tryhead,.right>.simnote,.right>.runbuttons,.right>.selectlabel,.right>.select,.right>.actions,.right>.output{grid-column:1/-1}.xml{max-height:190px}}
+@media(max-width:700px){.top{padding:0 13px}.toplinks a:first-child{display:none}.shell{display:block}.sidebar{position:static;height:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}.nav{display:flex;overflow-x:auto;gap:3px}.navlabel,.nav hr{display:none}.nav a,.nav .sub{flex:0 0 auto;padding:7px 9px}.main{padding:24px 15px}.workflow{grid-template-columns:1fr 1fr}.diffgrid{grid-template-columns:1fr}.right{display:block;padding:15px}.right>.tryhead,.right>.simnote,.right>.runbuttons,.right>.selectlabel,.right>.select,.right>.actions,.right>.output{display:block}.right .runbuttons{display:grid}.right .runbuttons .wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="Back to portfolio"><span class="mark">API</span><span>CONTRACT ENGINEERING / SOAP LAB</span></a>
+  <nav class="toplinks"><a href="../#soap">Portfolio case</a><a href="#schema-diff">Schema evidence</a><a href="#artifacts">Artifacts</a></nav>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <p class="navlabel">Workflow</p>
+  <nav class="nav" aria-label="Operation navigation">
+    <a href="#authorize">1. authorize</a>
+    <a href="#get-person-cases">2. getPersonCasesInfo</a>
+    <a href="#issue-document">3. issueNewDocument</a>
+    <a href="#rollback-document">4. rollbackIssueNewDocument</a>
+    <hr>
+    <a href="#schema-diff">Schema Diff &amp; Mock Strategy</a>
+    <a class="sub" href="#confirmed">Confirmed by XSD</a>
+    <a class="sub" href="#synthetic">Synthetic Extension</a>
+    <a href="#artifacts">Artifacts</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="eyebrow">Interactive contract reference</div>
+  <h1>Legacy SOAP Integration:<br>Contract Mock &amp; E2E Test Suite</h1>
+  <p class="lead">A contract-first walkthrough of four SOAP operations. Compare recovered schema evidence with clearly marked mock-only extensions, then run a deterministic browser-side simulation of the request and response chain.</p>
+  <div class="pills"><span class="pill">SOAP 1.1</span><span class="pill">WSDL / XSD</span><span class="pill">Postman Collection v2.1</span><span class="pill teal">Schema Extension Mode</span><span class="pill warn">Isolated mock · no live endpoint</span></div>
+  <section class="section" id="workflow">
+    <div class="sectionhead"><span class="num">00</span><h2>Four-step workflow</h2></div>
+    <div class="workflow">
+      <div class="step" id="flow-authorize"><strong>1 · authorize</strong><span>Establish synthetic session</span></div>
+      <div class="step" id="flow-cases"><strong>2 · getPersonCasesInfo</strong><span>Read case summary</span></div>
+      <div class="step" id="flow-issue"><strong>3 · issueNewDocument</strong><span>Create mock document</span></div>
+      <div class="step" id="flow-rollback"><strong>4 · rollbackIssueNewDocument</strong><span>Rollback by mock ID</span></div>
+    </div>
+    <div class="callout">The simulator runs entirely in this page. It does not send network requests or contact a production service. XML values and identifiers are synthetic.</div>
+  </section>
+  <section class="section" id="authorize">
+    <div class="sectionhead"><span class="num">01</span><h2>authorize</h2></div>
+    <div class="op"><div class="ophead"><h3>POST · authorize</h3><span class="method">SOAP 1.1</span></div><div class="opbody">
+      <p>Accepts a certificate payload. The recovered v1.40 schema defines the request certificate field, while its response wrapper is empty. The mock adds a session token so the demo can show state passing.</p>
+      <table><thead><tr><th>XML element</th><th>Type</th><th>Required</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td><code>arg0</code></td><td>complex request wrapper</td><td>Yes</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>in / np:certificate</code></td><td><code>xs:base64Binary</code></td><td>No · minOccurs=0</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>authorizeResponse</code></td><td>empty sequence</td><td>—</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:sessionToken</code>, <code>np:expiresAt</code></td><td>string, dateTime</td><td>Mock response</td><td><span class="tag synthetic">Synthetic Mock Extension</span></td></tr>
+      </tbody></table>
+      <p class="mini">The certificate value in the sample is a harmless placeholder and is not a credential.</p>
+      <div class="actions"><button class="btn secondary" data-run="authorize">Execute this step →</button></div>
+    </div></div>
+  </section>
+  <section class="section" id="get-person-cases">
+    <div class="sectionhead"><span class="num">02</span><h2>getPersonCasesInfo</h2></div>
+    <div class="op"><div class="ophead"><h3>POST · getPersonCasesInfo</h3><span class="method">SOAP 1.1</span></div><div class="opbody">
+      <p>Looks up a synthetic person and returns case information. The request input is a plain string inside the unqualified <code>arg0/in</code> wrapper. Case details use nested core types.</p>
+      <table><thead><tr><th>XML element</th><th>Type</th><th>Required</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td><code>arg0 / in</code></td><td><code>xs:string</code></td><td>Wrapper required</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>return / out / np:personId</code></td><td><code>xs:string</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:declarantCaseInfo</code></td><td><code>core:caseInfo</code> · repeatable</td><td>0..*</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>core:user</code>, <code>core:caseType</code></td><td><code>core:user</code>, <code>core:dictionary</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      </tbody></table>
+      <div class="actions"><button class="btn secondary" data-run="getPersonCasesInfo">Execute this step →</button></div>
+    </div></div>
+  </section>
+  <section class="section" id="issue-document">
+    <div class="sectionhead"><span class="num">03</span><h2>issueNewDocument</h2></div>
+    <div class="op"><div class="ophead"><h3>POST · issueNewDocument</h3><span class="method">SOAP 1.1</span></div><div class="opbody">
+      <p>Submits the base document structure and returns the new document plus related case information. The mock adds a document identifier to connect the next rollback step.</p>
+      <table><thead><tr><th>XML element</th><th>Type</th><th>Required</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td><code>arg0 / in / np:basePdd</code></td><td><code>core:personDocument</code></td><td>Optional in XSD</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:useLastAddr</code></td><td><code>xs:boolean</code></td><td>Yes · minOccurs=1</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:newPdd</code></td><td><code>core:personDocument</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:issueNewPddCaseInfo</code>, <code>np:invalidateBasePddCaseInfo</code></td><td><code>core:caseInfo</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:documentId</code>, <code>np:status</code>, <code>np:issuedAt</code></td><td>string, string, dateTime</td><td>Mock response</td><td><span class="tag synthetic">Synthetic Mock Extension</span></td></tr>
+      </tbody></table>
+      <div class="actions"><button class="btn secondary" data-run="issueNewDocument">Execute this step →</button></div>
+    </div></div>
+  </section>
+  <section class="section" id="rollback-document">
+    <div class="sectionhead"><span class="num">04</span><h2>rollbackIssueNewDocument</h2></div>
+    <div class="op"><div class="ophead"><h3>POST · rollbackIssueNewDocument</h3><span class="method">SOAP 1.1</span></div><div class="opbody">
+      <p>The recovered v1.40 contract has an empty success response. The demo request uses <code>documentId</code> as a mock-only lookup key; this field is not part of the v1.40 request type.</p>
+      <table><thead><tr><th>XML element</th><th>Type</th><th>Required</th><th>Evidence</th></tr></thead><tbody>
+      <tr><td><code>arg0 / in</code></td><td>rollback request complex type</td><td>Wrapper required</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>previousPdd</code>, <code>newPdd</code></td><td><code>core:personDocument</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>issueNewPddCaseInfo</code>, <code>invalidateBasePddCaseInfo</code></td><td><code>core:caseInfo</code></td><td>Optional</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      <tr><td><code>np:documentId</code></td><td><code>xs:string</code></td><td>Mock request</td><td><span class="tag synthetic">Synthetic Mock Extension</span></td></tr>
+      <tr><td><code>rollbackIssueNewDocumentResponse</code></td><td>empty sequence</td><td>—</td><td><span class="tag confirmed">XSD Confirmed</span></td></tr>
+      </tbody></table>
+      <div class="actions"><button class="btn secondary" data-run="rollbackIssueNewDocument">Execute this step →</button></div>
+    </div></div>
+  </section>
+  <section class="section" id="schema-diff">
+    <div class="sectionhead"><span class="num">05</span><h2>Schema Diff &amp; Mock Strategy</h2></div>
+    <div class="diffgrid">
+      <div class="diffbox" id="confirmed"><h3>Confirmed by XSD</h3><ul><li>Operation wrappers and argument shapes recovered from the v1.40 client schema.</li><li><code>authorizeResponse</code> is an empty sequence.</li><li><code>getPersonCasesInfo</code> returns person ID and repeatable case-info entries.</li><li><code>issueNewDocument</code> response contains new document and related case-info structures.</li><li><code>rollbackIssueNewDocumentResponse</code> is empty in v1.40.</li></ul></div>
+      <div class="diffbox" id="synthetic"><h3>Synthetic Extension</h3><ul><li><code>sessionToken</code> and <code>expiresAt</code> let the demo carry session state.</li><li><code>documentId</code>, <code>status</code> and <code>issuedAt</code> extend the issue response.</li><li>Rollback accepts <code>documentId</code> as a mock-only selector.</li><li>All added XML fields are marked with an inferred/hypothetical comment in the mock examples.</li></ul></div>
+    </div>
+    <div class="panel">
+      <h3>v1.40 assembly vs proxy-9</h3>
+      <table><thead><tr><th>Aspect</th><th>v1.40 assembly evidence</th><th>proxy-9 evidence</th></tr></thead><tbody>
+      <tr><td>Operation set</td><td>15 operations</td><td>9 operations</td></tr>
+      <tr><td>Rollback response</td><td>Void / empty response wrapper</td><td>Typed response with <code>return</code></td></tr>
+      <tr><td>Namespace family</td><td>v1.40 integration and core aliases</td><td>Separate proxy-derived namespace aliases</td></tr>
+      <tr><td>Interpretation</td><td>Separate generated client contract</td><td>Separate generated proxy contract</td></tr>
+      </tbody></table>
+      <div class="callout">Do not merge these evidence sets into one invented contract. The browser mock follows the v1.40 empty rollback response and explicitly labels the extra document ID field as synthetic.</div>
+    </div>
+  </section>
+  <section class="section" id="artifacts">
+    <div class="sectionhead"><span class="num">06</span><h2>Artifacts</h2></div>
+    <div class="panel">
+      <h3>Postman Collection v2.1 · anonymized copy</h3>
+      <p class="mini">Namespace values are replaced with documentation-safe example aliases. Request variables and mock examples are included; import the companion environment to run the collection.</p>
+      <div class="actions"><a class="btn" href="./postman-collection-anonymized.json" download>Download collection JSON</a><a class="btn secondary" href="./postman-environment-anonymized.json" download>Download environment JSON</a><button class="btn secondary" id="copyCollection">Copy collection JSON</button></div>
+      <h3>Post-response script · documentId extraction</h3>
+      <pre class="xml" id="scriptSnippet">const responseText = pm.response.text();
+const match = responseText.match(/&lt;(?:[a-zA-Z0-9_-]+:)?documentId[^&gt;]*&gt;([^&lt;]+)&lt;\/(?:[a-zA-Z0-9_-]+:)?documentId&gt;/);
+pm.test("documentId is present and saved", function () {
+  pm.expect(match, "documentId not found").to.not.be.null;
+  const documentId = match[1].trim();
+  pm.environment.set("documentId", documentId);
+  pm.execution.setNextRequest("rollbackIssueNewDocument");
+});</pre>
+      <div class="actions"><button class="btn secondary" id="copyScript">Copy extraction script</button></div>
+    </div>
+  </section>
+  <footer class="foot">Evidence-based demo · Synthetic values only · No live service calls · No production endpoint or credentials</footer>
+</main>
+<aside class="right" aria-label="Interactive mock sandbox">
+  <div class="tryhead"><h2>Try it out</h2><span class="live">LOCAL SIMULATOR</span></div>
+  <div class="simnote">Browser-side simulation only. Buttons generate sample SOAP XML locally; no HTTP request is sent.</div>
+  <div class="session">
+    <h3>SESSION STATE</h3>
+    <div class="kv"><span>sessionToken</span><code id="sessionToken">not set</code><span>documentId</span><code id="documentId">not set</code><span>step</span><code id="stepState">ready</code></div>
+  </div>
+  <div class="runbuttons">
+    <button class="btn wide" id="runFull">Run Full E2E Chain →</button>
+    <button class="btn secondary" id="runCurrent">Send current step</button>
+    <button class="btn secondary" id="reset">Reset session</button>
+  </div>
+  <label class="selectlabel" for="operation">CURRENT OPERATION</label>
+  <select class="select" id="operation">
+    <option value="authorize">1. authorize</option>
+    <option value="getPersonCasesInfo">2. getPersonCasesInfo</option>
+    <option value="issueNewDocument">3. issueNewDocument</option>
+    <option value="rollbackIssueNewDocument">4. rollbackIssueNewDocument</option>
+  </select>
+  <div class="output">
+    <div class="outtitle"><span>REQUEST · SOAP ENVELOPE</span><button class="btn secondary" id="copyRequest">Copy</button></div>
+    <pre class="xml" id="requestXml">Select an operation and execute it to generate the request.</pre>
+    <div class="outtitle"><span>RESPONSE · SOAP XML</span><button class="btn secondary" id="copyResponse">Copy</button></div>
+    <pre class="xml" id="responseXml">The mock response will appear here.</pre>
+    <div class="outtitle">EXECUTION LOG</div>
+    <div class="log" id="log"><div class="pending">Waiting for the first step.</div></div>
+  </div>
+</aside>
+</div>
+<script>
+(function(){
+"use strict";
+var NS={soap:"http://schemas.xmlsoap.org/soap/envelope/",ws:"https://schemas.example.test/soap/service",np:"https://schemas.example.test/soap/np",core:"https://schemas.example.test/soap/core"};
+var state={sessionToken:"",documentId:"",done:[]};
+var order=["authorize","getPersonCasesInfo","issueNewDocument","rollbackIssueNewDocument"];
+var names={authorize:"authorize",getPersonCasesInfo:"getPersonCasesInfo",issueNewDocument:"issueNewDocument",rollbackIssueNewDocument:"rollbackIssueNewDocument"};
+var lastRequest="",lastResponse="";
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function envelope(inner){return '<?xml version="1.0" encoding="UTF-8"?>\n<soap:Envelope xmlns:soap="'+NS.soap+'" xmlns:ws="'+NS.ws+'" xmlns:np="'+NS.np+'" xmlns:core="'+NS.core+'">\n  <soap:Header/>\n  <soap:Body>\n'+inner+'\n  </soap:Body>\n</soap:Envelope>'}
+function requestFor(op){
+var body="";
+if(op==="authorize"){body='<ws:authorize><arg0><in><np:certificate>U0lNVUxBVEVELUNFUlRJRklDQVRF</np:certificate></in></arg0></ws:authorize>'}
+if(op==="getPersonCasesInfo"){body='<ws:getPersonCasesInfo><arg0><in>MOCK-P-1001</in></arg0></ws:getPersonCasesInfo>'}
+if(op==="issueNewDocument"){body='<ws:issueNewDocument><arg0><in><np:basePdd><core:person><core:personId>MOCK-P-1001</core:personId><core:lastName>EXAMPLE</core:lastName><core:firstName>PERSON</core:firstName></core:person><core:documentNumber>MOCK-DOC-01</core:documentNumber></np:basePdd><np:useLastAddr>true</np:useLastAddr></in></arg0></ws:issueNewDocument>'}
+if(op==="rollbackIssueNewDocument"){body='<ws:rollbackIssueNewDocument><arg0><in>\n    <!-- [INFERRED / HYPOTHETICAL]: mock-only lookup field -->\n    <np:documentId>'+esc(state.documentId||"DOC-NOT-YET-ISSUED")+'</np:documentId>\n  </in></arg0></ws:rollbackIssueNewDocument>'}
+return envelope("    "+body);
+}
+function responseFor(op){
+if(op==="authorize")return envelope('    <ws:authorizeResponse>\n      <!-- [INFERRED / HYPOTHETICAL]: mock-only session state -->\n      <np:sessionToken>'+esc(state.sessionToken)+'</np:sessionToken>\n      <np:expiresAt>2026-12-29T12:00:00Z</np:expiresAt>\n    </ws:authorizeResponse>');
+if(op==="getPersonCasesInfo")return envelope('    <ws:getPersonCasesInfoResponse><return><out>\n      <np:personId>MOCK-P-1001</np:personId>\n      <np:declarantCaseInfo><core:id>CASE-DEMO-001</core:id><core:user><core:name>Sample Operator</core:name></core:user><core:caseType><core:id>TYPE-01</core:id><core:name>Document request</core:name></core:caseType><core:date>2026-12-28T10:15:00Z</core:date></np:declarantCaseInfo>\n    </out></return></ws:getPersonCasesInfoResponse>');
+if(op==="issueNewDocument")return envelope('    <ws:issueNewDocumentResponse><return><out>\n      <np:newPdd><core:person><core:personId>MOCK-P-1001</core:personId><core:lastName>EXAMPLE</core:lastName><core:firstName>PERSON</core:firstName></core:person></np:newPdd>\n      <np:issueNewPddCaseInfo><core:id>CASE-ISSUE-001</core:id></np:issueNewPddCaseInfo>\n      <!-- [INFERRED / HYPOTHETICAL]: mock-only identifier and status -->\n      <np:documentId>'+esc(state.documentId)+'</np:documentId><np:status>ISSUED</np:status><np:issuedAt>2026-12-29T10:20:00Z</np:issuedAt>\n    </out></return></ws:issueNewDocumentResponse>');
+return envelope('    <ws:rollbackIssueNewDocumentResponse/>');
+}
+function log(message,ok){var d=document.createElement("div");d.className=ok?"ok":"pending";d.textContent=(ok?"✓ ":"· ")+message;el("log").appendChild(d);el("log").scrollTop=el("log").scrollHeight}
+function update(){el("sessionToken").textContent=state.sessionToken||"not set";el("documentId").textContent=state.documentId||"not set";el("stepState").textContent=state.done.length+"/4 complete";order.forEach(function(k,i){var n={authorize:"flow-authorize",getPersonCasesInfo:"flow-cases",issueNewDocument:"flow-issue",rollbackIssueNewDocument:"flow-rollback"}[k];el(n).classList.toggle("done",state.done.indexOf(k)!==-1)})}
+function execute(op){
+if(op==="getPersonCasesInfo"&&!state.sessionToken){log("authorize is required before getPersonCasesInfo",false);return}
+if(op==="issueNewDocument"&&!state.sessionToken){log("authorize is required before issueNewDocument",false);return}
+if(op==="rollbackIssueNewDocument"&&!state.documentId){log("issueNewDocument is required before rollback",false);return}
+if(op==="authorize"){state.sessionToken="mock-session-7f3a9c2e6b1d4a8f"}
+if(op==="issueNewDocument"){state.documentId="DOC-DEMO-2026-001"}
+lastRequest=requestFor(op);lastResponse=responseFor(op);
+el("requestXml").textContent=lastRequest;el("responseXml").textContent=lastResponse;
+if(state.done.indexOf(op)===-1)state.done.push(op);
+log(names[op]+" → synthetic HTTP 200 / SOAP XML",true);
+if(op==="authorize")log("sessionToken saved to local session state",true);
+if(op==="issueNewDocument")log("documentId saved to local session state",true);
+if(op==="rollbackIssueNewDocument"){log("rollback response is empty; documentId cleared",true);state.documentId=""}
+update();
+}
+function reset(){state={sessionToken:"",documentId:"",done:[]};lastRequest="";lastResponse="";el("requestXml").textContent="Select an operation and execute it to generate the request.";el("responseXml").textContent="The mock response will appear here.";el("log").innerHTML="";log("Session reset",false);update()}
+el("runCurrent").addEventListener("click",function(){execute(el("operation").value)});
+el("runFull").addEventListener("click",function(){reset();order.forEach(function(op){execute(op)})});
+el("reset").addEventListener("click",reset);
+document.querySelectorAll("[data-run]").forEach(function(b){b.addEventListener("click",function(){el("operation").value=b.getAttribute("data-run");execute(b.getAttribute("data-run"))})});
+function copyText(text){if(!text){return Promise.reject(new Error("Nothing to copy"))}if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();return Promise.resolve()}
+el("copyRequest").addEventListener("click",function(){copyText(lastRequest).then(function(){log("Request copied",true)}).catch(function(){log("Nothing to copy yet",false)})});
+el("copyResponse").addEventListener("click",function(){copyText(lastResponse).then(function(){log("Response copied",true)}).catch(function(){log("Nothing to copy yet",false)})});
+el("copyScript").addEventListener("click",function(){var s='const responseText = pm.response.text();\nconst match = responseText.match(/<(?:[a-zA-Z0-9_-]+:)?documentId[^>]*>([^<]+)<\\/(?:[a-zA-Z0-9_-]+:)?documentId>/);\npm.test("documentId is present and saved", function () {\n  pm.expect(match, "documentId not found").to.not.be.null;\n  const documentId = match[1].trim();\n  pm.environment.set("documentId", documentId);\n  pm.execution.setNextRequest("rollbackIssueNewDocument");\n});';copyText(s).then(function(){log("Extraction script copied",true)})});
+el("copyCollection").addEventListener("click",function(){fetch("./postman-collection-anonymized.json").then(function(r){if(!r.ok)throw new Error("Collection file unavailable");return r.text()}).then(copyText).then(function(){log("Postman collection copied",true)}).catch(function(){log("Open the portal through a local HTTP server to copy the collection",false)})});
+update();
+})();
+</script>
+</body>
+</html>

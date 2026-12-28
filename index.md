@@ -296,7 +296,7 @@ permalink: /
 
       <section class="section" id="soap">
         <div class="section-heading"><span class="section-index">02</span><h2>SOAP и синтетические интеграционные кейсы</h2></div>
-        <p class="section-intro">Публичный SOAP-кейс построен на вымышленном контракте. Он показывает, как анализировать XML-структуру, документировать пробелы контракта и проверять обработку ошибок без публикации материалов заказчиков.</p>
+        <p class="section-intro">Публичные SOAP-кейсы используют обезличенные namespace и синтетические данные. Они показывают анализ восстановленных клиентских схем, границы доказательств и тестирование mock-сценариев без обращения к живому сервису.</p>
         <div class="cards">
           <article class="card">
             <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Synthetic case study</span></div>
@@ -308,9 +308,23 @@ permalink: /
               <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Interactive demo ↗</a>
             </div>
           </article>
+          <article class="card">
+            <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Contract mock · E2E workflow</span></div>
+            <h3>Legacy SOAP Integration: Contract Mock &amp; E2E Test Suite</h3>
+            <p>Интерактивный трёхколоночный explorer для четырёх операций: authorize → getPersonCasesInfo → issueNewDocument → rollbackIssueNewDocument. Разделяет подтверждённые XSD-структуры и явно помеченные mock-only расширения; показывает SOAP XML, сохраняет sessionToken и передаёт documentId в rollback внутри браузерной симуляции.</p>
+            <div class="card-links">
+              <span class="chip">SOAP 1.1 / WSDL / XSD</span>
+              <span class="chip">Postman Collection v2.1</span>
+              <span class="chip">11/11 E2E Tests Passed</span>
+              <span class="chip">Schema Extension Mode</span>
+            </div>
+            <div class="card-links" style="margin-top:12px">
+              <a href="{{ '/soap-mock-explorer/' | relative_url }}">Открыть интерактивный SOAP Explorer →</a>
+            </div>
+          </article>
         </div>
         <div class="note">
-          Все SOAP-примеры в этом разделе вымышлены и используют демонстрационные namespace. Они не воспроизводят WSDL, proxy, данные или поведение какой-либо системы заказчика.
+          XML-значения и идентификаторы синтетические. Структуры с пометкой XSD Confirmed соответствуют восстановленным схемам клиентских сборок, но это не доказывает контракт или доступность живого сервиса. Поля Synthetic Mock Extension добавлены только для демонстрации сквозного сценария.
         </div>
       </section>
 
