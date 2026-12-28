@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orders"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "status": "delivered"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "http://CyPzRQaZhQWMefIOd.rvjaAFQBs6zMP6ZYd.6NFA3Yg",
+        "title": "string",
+        "status": 355,
+        "detail": "string",
+        "instance": "http://CTooAqPGUwBdoXJlOZZH.denubb,L2txsFQQ1SWD-giP"
+      }
+order: 2000

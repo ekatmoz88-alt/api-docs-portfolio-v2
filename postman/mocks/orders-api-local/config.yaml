@@ -1,0 +1,14 @@
+version: 1
+id: 7d94d775-e53b-4023-9b56-75c4585a8c76
+name: Orders API
+slug: orders-api
+protocol: http
+port: 4010
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: spec
+  mode: static
+  path: ../../../openapi/openapi.yaml

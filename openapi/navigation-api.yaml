@@ -12,7 +12,7 @@ info:
     name: MIT
 
 servers:
-  - url: http://192.168.10.1
+  - url: http://gateway.example
     description: Local Vehicle Middleware Gateway (ICAS3 core)
 
 security: []

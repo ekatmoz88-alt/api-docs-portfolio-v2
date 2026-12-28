@@ -1,0 +1,4 @@
+$kind: collection
+description: API for managing orders
+variables:
+  baseUrl: https://example.com

@@ -119,3 +119,5 @@ This pipeline does not currently run:
 - an autonomous AI coding agent.
 
 See [AI-assisted Quality Engineering](AI-QUALITY-ENGINEERING.md) for the evidence model and review boundaries.
+
+Orders API contract tests validate the OpenAPI operations, authentication schemes, and schemas. Runtime assertions run against an isolated local mock server; they do not mutate or claim to test the deployed service. The deployed-service smoke test remains unauthenticated and GET-only.

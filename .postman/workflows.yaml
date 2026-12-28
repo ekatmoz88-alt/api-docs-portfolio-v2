@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../openapi/openapi.yaml
+      collection: ../postman/collections/Orders API

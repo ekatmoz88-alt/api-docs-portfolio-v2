@@ -17,19 +17,17 @@ This repository brings together API specifications, documentation examples, inte
 | [Orders API specification](openapi/openapi.yaml) | OpenAPI 3.1, REST endpoints, schemas, and examples |
 | [Orders API Quickstart](quickstart.md) | Authentication and request examples for the deployed API |
 | [Navigation API specification](openapi/navigation-api.yaml) | A second API contract used in validation workflows |
-| [Legacy SOAP API review](legacy-soap-api-review.html) · [Detailed English review](legacy-soap-api-review.en.html) | Combined contract-quality audit, SOAP integration analysis and migration considerations |
-| [UMMS SOAP client case study](umms-enterprise-soap-client.html) | Structured documentation of SOAP client and integration concepts |
+| [Synthetic SOAP Contract Lab](synthetic-soap-contract-lab.html) | Invented SOAP 1.1 contract, XML examples, documentation gaps, SOAP Fault handling, and response XSD validation |
 | [Portfolio landing page](index.md) | Information architecture, layout, and project navigation |
 | [CI/CD architecture and execution evidence](docs/CI-CD.md) | Independent contract, example, and runtime gates with a recorded CI run |
 | [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) | Evidence statuses, deterministic validation, human review, and publication gates |
 | [Supabase technical documentation](docs/technical/README.md) | PostgreSQL schema, RLS policies, Supabase Data API, and OpenAPI 3.1 contract |
-| [UMMS Local Stand & .NET 8 Client](https://github.com/ekatmoz88-alt/umms-local-stand) ([Live UI](https://umms-local-stand.vercel.app)) | Async .NET 8 SOAP 1.1 client, AES-256 container helper, Python mock server, and interactive DTO/scenario explorer |
-| [Territory & Descriptor Technical Docs](https://github.com/ekatmoz88-alt/territory-descriptor-unified) | System architecture, As-Built reverse engineering, SQLite/Oracle data models, and MRZ/SOAP fault audits |
+
 
 ## Skills and tools
 
-- **API contracts:** OpenAPI 3.1, SOAP 1.1, WSDL, XSD, YAML
-- **Code & Runtimes:** C# (.NET 8), Python, Node.js, SQLite, PostgreSQL
+- **API contracts:** OpenAPI 3.1, synthetic SOAP 1.1/XML, XSD, YAML
+- **Code & Runtimes:** Node.js, PostgreSQL
 - **Documentation:** Markdown, HTML, Jekyll
 - **Validation:** Redocly CLI, Spectral, AJV 2020-12, Node.js test runner
 - **Version control:** Git, GitHub
@@ -38,20 +36,29 @@ This repository brings together API specifications, documentation examples, inte
 
 ## Documentation workflow
 
-The GitHub Actions pipeline installs locked dependencies, audits npm packages, runs Spectral and Redocly over all three OpenAPI documents, validates inline examples with AJV 2020-12, executes validator regression tests, probes the Orders API with a read-only unauthenticated GET, and builds the Jekyll site. The latest verified pull-request run is [Run #115](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions/runs/49194506468): all required checks and the site build passed. Pages deployment was correctly skipped because the run was for a pull request.
+The GitHub Actions pipeline installs locked dependencies, audits npm packages, runs Spectral and Redocly over all three OpenAPI documents, validates inline examples with AJV 2020-12, runs Orders API contract and local mock-runtime tests, probes the deployed API with a read-only unauthenticated GET, and builds the Jekyll site. Current check results and deployment history are available in [GitHub Actions](https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/actions). Pull-request runs build and validate the site; deployment to GitHub Pages runs only after a push to `main`.
 
-The workflow validates inline examples against their JSON Schemas and runs regression tests for the validator. Its GET-only smoke probe verifies endpoint reachability and the unauthenticated 401 response; it does not test authenticated business behavior or provide a full API integration suite. See the [CI/CD architecture](docs/CI-CD.md) and [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) for evidence boundaries.
+The workflow validates inline examples against their JSON Schemas, tests the Orders API contract and local mock behavior, and runs regression tests for the validator. The local runtime tests do not call the deployed service. Its GET-only smoke probe verifies endpoint reachability and the unauthenticated 401 response; it does not test authenticated business behavior. See the [CI/CD architecture](docs/CI-CD.md) and [AI-assisted quality engineering model](docs/AI-QUALITY-ENGINEERING.md) for evidence boundaries.
+
+## Run the checks locally
+
+```bash
+npm ci
+npm test
+```
+
+`npm test` runs OpenAPI linting, example validation, validator regression tests, Orders API contract tests, and runtime tests against an isolated local mock server. The local runtime tests do not send requests to the deployed service. The deployed service is checked separately by the CI GET-only unauthenticated smoke test.
 
 ## Testing scope and access limitations
 
-The original enterprise SOAP/UMMS environments and their production services are closed or are not available for authorized testing in this public portfolio. Therefore, live end-to-end testing against those original systems is not performed and must not be claimed.
+All SOAP materials in this public portfolio use invented operations, namespaces, and test data. Customer-specific proxy code, internal endpoints, production payloads, and customer-derived data models are not published.
 
-The following checks remain within the available public scope:
+The following checks remain within the public demonstration scope:
 
 - static validation of published OpenAPI contracts with Spectral and Redocly;
 - documentation build and link/structure checks included in the repository workflow;
-- review of available SOAP WSDL/proxy fragments and documented contract evidence;
-- local compilation or client-construction checks against a deliberately local test endpoint, where explicitly recorded.
+- review of the invented SOAP contract, its XML examples, and response-side XSD validation;
+- local tests of the synthetic SOAP mock and its controlled error responses.
 
 These checks do not prove connectivity to, successful execution against, or current behavior of the original enterprise SOAP services.
 
@@ -68,7 +75,7 @@ See the [Quickstart](quickstart.md) for signup, sign-in, and request examples.
 
 ## Project context
 
-The Orders API is a real deployed service implemented as a Supabase Edge Function with PostgreSQL and Supabase Auth. Use controlled test data in the public environment; do not submit real customer, payment, or confidential business data. SOAP documentation is based on real enterprise integration work and is anonymized for public release.
+The Orders API is a real deployed service implemented as a Supabase Edge Function with PostgreSQL and Supabase Auth. Use controlled test data in the public environment; do not submit real customer, payment, or confidential business data. SOAP examples are synthetic and do not reproduce a customer integration.
 
 ## Author
 

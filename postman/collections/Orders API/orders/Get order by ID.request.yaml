@@ -1,0 +1,14 @@
+$kind: http-request
+description: Returns a single order object by its unique identifier.
+url: "{{baseUrl}}/orders/:id"
+method: GET
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "5752"
+    disabled: false
+    description: (Required) The unique ID of the order.
+settings: {}
+examples: ./.resources/Get order by ID.resources/examples
+order: 3000

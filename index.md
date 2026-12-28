@@ -229,9 +229,7 @@ permalink: /
       <nav class="side-nav">
         <a class="sub-link" href="{{ '/openapi/' | relative_url }}">Orders API · OpenAPI</a>
         <a class="sub-link" href="{{ '/quickstart/' | relative_url }}">Orders API · Quickstart</a>
-        <a class="sub-link" href="{{ '/umms-enterprise-soap-client.html' | relative_url }}">UMMS SOAP Client</a>
-        <a class="sub-link" href="{{ '/legacy-soap-api-review.html' | relative_url }}">Legacy SOAP Review</a>
-        <a class="sub-link" href="{{ '/legacy-soap-api-review.en.html' | relative_url }}">Legacy SOAP Review · English</a>
+        <a class="sub-link" href="{{ '/synthetic-soap-contract-lab.html' | relative_url }}">Synthetic SOAP Contract Lab</a>
       </nav>
     </aside>
 
@@ -241,8 +239,9 @@ permalink: /
         <h1>Системный аналитик <span>|</span><br>Верификация API и ИИ-систем</h1>
         <p class="lead">
           Портфолио системного анализа и технической документации API.
-          Спецификации REST на OpenAPI 3.1, SOAP-кейсы на основе WSDL и XML,
-          описание контрактов, структур данных, интеграционных сценариев и процессов проверки документации.
+          REST-контракты на OpenAPI 3.1, синтетические SOAP/XML-примеры,
+          описание структур данных, интеграционных сценариев и процессов проверки документации.
+          Материалы заказчиков и внутренние контракты в публичном портфолио не размещаются.
         </p>
         <div class="hero-meta" aria-label="Technologies">
           <span class="chip">REST</span>
@@ -265,7 +264,7 @@ permalink: /
         <p class="section-intro">Контракты API, описание операций, параметров, схем запросов и ответов, а также требований к аутентификации и обработке ошибок.</p>
         <div class="cards">
           <article class="card">
-            <div class="card-top"><span class="card-icon">GET</span><span class="card-type">Live portfolio API</span></div>
+            <div class="card-top"><span class="card-icon">GET</span><span class="card-type">Deployed API · authentication required</span></div>
             <h3>Orders API</h3>
             <p>REST API на Supabase Edge Function. Контракт описывает получение списка заказов, создание заказа и получение заказа по идентификатору. Аутентификация — Supabase Auth; доступ к данным ограничен владельцем записи.</p>
             <div class="card-links">
@@ -296,47 +295,22 @@ permalink: /
       </section>
 
       <section class="section" id="soap">
-        <div class="section-heading"><span class="section-index">02</span><h2>SOAP и интеграционные кейсы</h2></div>
-        <p class="section-intro">Техническое описание SOAP-взаимодействия, структуры XML-сообщений и программных интерфейсов интеграционных клиентов.</p>
+        <div class="section-heading"><span class="section-index">02</span><h2>SOAP и синтетические интеграционные кейсы</h2></div>
+        <p class="section-intro">Публичный SOAP-кейс построен на вымышленном контракте. Он показывает, как анализировать XML-структуру, документировать пробелы контракта и проверять обработку ошибок без публикации материалов заказчиков.</p>
         <div class="cards">
           <article class="card">
-            <div class="card-top"><span class="card-icon">XML</span><span class="card-type">Anonymized case study</span></div>
-            <h3>UMMS Enterprise SOAP Client</h3>
-            <p>Кейс по взаимодействию стационарных рабочих мест и мобильных клиентов. Материал охватывает каталог методов, структуры данных, XSD-типы и примеры XML-запросов и ответов.</p>
+            <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Synthetic case study</span></div>
+            <h3>Synthetic SOAP Contract Lab</h3>
+            <p>Демонстрационный каталог SOAP API: вымышленные операции, namespace и XML-примеры. В кейсе показаны пробелы документации, проверка порядка элементов, SOAP Fault и валидация синтетического ответа по XSD.</p>
             <div class="card-links">
-              <a href="{{ '/umms-enterprise-soap-client.html' | relative_url }}">Открыть SOAP case study →</a>
-              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/umms-enterprise-soap-client.html" target="_blank" rel="noopener noreferrer">Source ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="card-icon">WSDL</span><span class="card-type">Technical review</span></div>
-            <h3>Legacy SOAP API Review</h3>
-            <p>Аналитический обзор интеграционных паттернов SOAP-сервисов, ограничений контрактного взаимодействия и вопросов совместимости при рассмотрении REST-подхода.</p>
-            <div class="card-links">
-              <a href="{{ '/legacy-soap-api-review.html' | relative_url }}">Открыть обзор →</a>
-              <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/legacy-soap-api-review.html" target="_blank" rel="noopener noreferrer">Source ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="card-icon">.NET 8</span><span class="card-type">Live SOAP playground</span></div>
-            <h3>UMMS Local Stand &amp; .NET 8 Client</h3>
-            <p>Асинхронный SOAP 1.1 клиент на C# (.NET 8), хелпер шифрования dat.umms (AES-256), живой Python mock-эндпоинт на Vercel и интерактивные карточки Сценариев №1–№4.</p>
-            <div class="card-links">
-              <a href="https://umms-local-stand.vercel.app" target="_blank" rel="noopener noreferrer">Открыть Live UI ↗</a>
-              <a href="https://github.com/ekatmoz88-alt/umms-local-stand" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="card-icon">DOCS</span><span class="card-type">System architecture</span></div>
-            <h3>Territory &amp; Descriptor Technical Docs</h3>
-            <p>Единая архитектура ППО «Территория» и АРМ «Дешифратор»: As-Built реверс-инжиниринг, модели данных SQLite/Oracle, матрица SOAP Faults и BAML-аудит Printer.exe.</p>
-            <div class="card-links">
-              <a href="https://github.com/ekatmoz88-alt/territory-descriptor-unified" target="_blank" rel="noopener noreferrer">Открыть документацию ↗</a>
+              <a href="{{ '/synthetic-soap-contract-lab.html' | relative_url }}">Открыть синтетический кейс →</a>
+              <a href="https://github.com/ekatmoz88-alt/legacy-soap-test-stand" target="_blank" rel="noopener noreferrer">GitHub stand ↗</a>
+              <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Interactive demo ↗</a>
             </div>
           </article>
         </div>
         <div class="note">
-          SOAP-кейс обезличен для публичного портфолио. Он демонстрирует документирование интеграционного взаимодействия и не раскрывает конфиденциальные сведения исходной системы.
+          Все SOAP-примеры в этом разделе вымышлены и используют демонстрационные namespace. Они не воспроизводят WSDL, proxy, данные или поведение какой-либо системы заказчика.
         </div>
       </section>
 

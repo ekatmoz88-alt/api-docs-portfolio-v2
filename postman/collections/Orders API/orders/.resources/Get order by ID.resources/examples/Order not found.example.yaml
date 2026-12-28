@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/orders/:id"
+  method: GET
+  headers:
+    Accept: application/json
+  pathVariables:
+    - key: id
+      value: "5752"
+      disabled: false
+      description: (Required) The unique ID of the order.
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "type": "http://CyPzRQaZhQWMefIOd.rvjaAFQBs6zMP6ZYd.6NFA3Yg",
+        "title": "string",
+        "status": 355,
+        "detail": "string",
+        "instance": "http://CTooAqPGUwBdoXJlOZZH.denubb,L2txsFQQ1SWD-giP"
+      }
+order: 2000

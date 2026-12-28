@@ -39,8 +39,10 @@ Do not convert INTERPRETATION or AI SUGGESTION into VERIFIED without new evidenc
 2. **Redocly** performs a second independent lint pass over the same three documents.
 3. **AJV 2020-12** validates inline examples against their associated schemas, including local component references.
 4. **Validator regression tests** prove both sides of the gate: valid examples are accepted, while a schema-invalid example is rejected. They also cover a valid `false` example so falsy values are not silently ignored.
-5. **Read-only Orders API smoke test** sends an unauthenticated GET and expects HTTP 401. It logs the status only; it does not print the response body or send mutations.
-6. **Pages build gate** waits for the existing quality job and all three new independent checks.
+5. **Orders API contract tests** verify the OpenAPI operations, authentication requirements, and JSON schemas for orders, order input, statuses, and Problem Details responses.
+6. **Orders API local runtime tests** exercise success and error cases against an isolated mock server. They do not call or mutate the deployed API.
+7. **Read-only Orders API smoke test** sends an unauthenticated GET to the deployed Edge Function and expects HTTP 401. It logs the status only; it does not print the response body or send mutations.
+8. **Pages build gate** waits for the quality job and all independent validation checks.
 
 These controls are deterministic. They do not ask an LLM to decide whether a check passes.
 

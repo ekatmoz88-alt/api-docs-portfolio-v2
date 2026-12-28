@@ -1,4 +1,3 @@
-
 name: Documentation CI and GitHub Pages
 
 on:
@@ -42,6 +41,12 @@ jobs:
 
       - name: Audit dependencies
         run: npm audit --audit-level=high
+
+      - name: Test Orders API contract structure and schemas
+        run: npm run test:orders-contract
+
+      - name: Test Orders API runtime behavior against the local contract mock
+        run: npm run test:orders-api
 
       - name: Validate OpenAPI contracts with Spectral
         run: npm run lint:spectral
@@ -109,10 +114,45 @@ jobs:
             --request GET \
             "$ORDERS_API_URL/orders?limit=1&offset=0")"
 
-          printf 'Unauthenticated Orders API GET returned HTTP %s\n' "$status"
+          printf 'Unauthenticated Orders API GET returned HTTP %s\\n' "$status"
 
           if [ "$status" != "401" ]; then
             echo "Expected HTTP 401 from the unauthenticated Orders API probe."
+            exit 1
+          fi
+
+  portfolio-content-safety:
+    name: Public Portfolio Content Safety
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Require synthetic SOAP case and reject legacy client artifacts
+        run: |
+          set -euo pipefail
+          test -s synthetic-soap-contract-lab.html
+          for path in \
+            umms-enterprise-soap-client.html \
+            PersonSearchTest.cs \
+            legacy-soap-api-review.en.html \
+            legacy-soap-api-review.html \
+            legacy-soap-api-review.md \
+            soap-api-review.html; do
+            if [ -e "$path" ]; then
+              echo "Forbidden legacy artifact is present: $path" >&2
+              exit 1
+            fi
+          done
+      - name: Reject known customer-specific identifiers
+        run: |
+          set -euo pipefail
+          if grep -RniE 'fms\.gov\.ru|dat\.umms|CORE_CASE|CORE_PERSON|PersonSearchTest|umms-enterprise-soap-client' \
+            --exclude=ci.yml --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=_site .; then
+            echo "Customer-specific identifier found in the public portfolio." >&2
             exit 1
           fi
 
@@ -122,6 +162,7 @@ jobs:
       - quality
       - contract-validation
       - smoke-get-only
+      - portfolio-content-safety
 
     if: >-
       github.event_name == 'pull_request' ||

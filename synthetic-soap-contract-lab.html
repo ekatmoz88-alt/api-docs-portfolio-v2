@@ -1,0 +1,78 @@
+---
+layout: default
+title: Synthetic SOAP Contract Lab
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A synthetic SOAP 1.1 case study showing documentation gaps, XML structure, SOAP Fault handling, and response XSD validation.">
+  <title>Synthetic SOAP Contract Lab | API Documentation Portfolio</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#dce4ec;background:#0d1117;--panel:#161b22;--line:#30363d;--accent:#8bd5ca;--muted:#9aa8b5}
+    *{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:var(--accent)}
+    header{padding:18px max(22px,calc((100vw - 1060px)/2));background:#161b22;border-bottom:1px solid var(--line)}
+    main{max-width:1060px;margin:42px auto;padding:0 22px 70px}.eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:var(--accent)}
+    h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0}h2{font-size:24px;margin:34px 0 12px}p{color:#c3ccd5}
+    .notice{background:#1b2929;border:1px solid #3c625b;border-left:4px solid var(--accent);padding:16px 18px;margin:24px 0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:10px}
+    table{width:100%;border-collapse:collapse;background:var(--panel)}th,td{text-align:left;padding:12px;border:1px solid var(--line);vertical-align:top}th{color:var(--accent)}
+    pre{padding:16px;overflow:auto;background:#111820;border:1px solid var(--line);border-radius:8px;color:#d7e3eb;font:13px/1.6 ui-monospace,monospace}
+    code{font-family:ui-monospace,monospace;color:#c3e8df}.links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.links a{padding:10px 14px;border:1px solid #426e62;border-radius:7px;text-decoration:none}
+    footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;margin-top:42px}
+    @media(max-width:680px){.grid{grid-template-columns:1fr}main{margin-top:24px}}
+  </style>
+</head>
+<body>
+<header><a href="{{ '/' | relative_url }}">← API Documentation Portfolio</a></header>
+<main>
+  <div class="eyebrow">SYNTHETIC CASE STUDY · SOAP 1.1 · XML · XSD</div>
+  <h1>Synthetic SOAP Contract Lab</h1>
+  <p>A fictional catalog service used to demonstrate how to inspect a legacy-style SOAP contract, document missing information, and test predictable error responses without publishing customer material.</p>
+
+  <div class="notice"><strong>Demonstration boundary.</strong> The service, operation names, namespace URIs, identifiers, payloads, and expected results on this page are invented. They do not describe an actual customer, product, endpoint, WSDL, proxy, or production system.</div>
+
+  <h2>Scenario</h2>
+  <p>A fictional application consumes a SOAP 1.1 service that provides catalog records. The initial hand-off contains only a short operation list and two partial XML samples. The analyst records the missing contract details before treating the examples as implementable documentation.</p>
+
+  <div class="grid">
+    <section class="card"><h3>Fictional operations</h3><ul><li><code>findItem</code> — retrieve a catalog item</li><li><code>updateItem</code> — submit a simulated update</li><li><code>cancelUpdate</code> — reverse a simulated update</li></ul></section>
+    <section class="card"><h3>Invented namespaces</h3><ul><li><code>urn:example:catalog:service</code></li><li><code>urn:example:catalog:data</code></li></ul></section>
+  </div>
+
+  <h2>Documentation gap analysis</h2>
+  <table><thead><tr><th>Area</th><th>Initial gap</th><th>Documentation action</th></tr></thead><tbody>
+    <tr><td>Endpoint and binding</td><td>Environment URL and SOAP binding are not listed.</td><td>Record the endpoint label, SOAP version, binding, and environment source.</td></tr>
+    <tr><td>XML structure</td><td>Element order and optionality are unclear.</td><td>Document namespace, sequence, required fields, types, and examples.</td></tr>
+    <tr><td>Errors</td><td>No fault catalogue or retry guidance.</td><td>Separate SOAP Faults from HTTP and transport failures.</td></tr>
+    <tr><td>Validation</td><td>No schema reference in the initial hand-off.</td><td>Add a synthetic XSD and test the response example against it.</td></tr>
+    <tr><td>Security</td><td>Authentication and TLS expectations are unspecified.</td><td>Mark them as questions; do not invent headers or credentials.</td></tr>
+  </tbody></table>
+
+  <h2>Synthetic SOAP request</h2>
+  <pre><code>&lt;soap:Envelope
+  xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+  xmlns:svc="urn:example:catalog:service"
+  xmlns:data="urn:example:catalog:data"&gt;
+  &lt;soap:Body&gt;
+    &lt;svc:findItem&gt;
+      &lt;arg0&gt;
+        &lt;data:itemId&gt;DEMO-ITEM-001&lt;/data:itemId&gt;
+      &lt;/arg0&gt;
+    &lt;/svc:findItem&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+
+  <h2>Verification stand</h2>
+  <p>The companion demonstration stand uses a separate fictional namespace and three synthetic operations. It shows a local Python Mock, a successful response, an invalid element-order SOAP Fault, malformed XML handling, and XSD validation of one synthetic response. It makes no claim of integration with an upstream service.</p>
+  <div class="links">
+    <a href="https://github.com/ekatmoz88-alt/legacy-soap-test-stand" target="_blank" rel="noopener noreferrer">GitHub source ↗</a>
+    <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Interactive synthetic stand ↗</a>
+  </div>
+  <p><strong>Evidence boundary:</strong> automated checks validate the fictional Mock and its local response schema only. Incoming-request XSD validation and real upstream integration are not implemented or claimed.</p>
+
+  <footer>All examples are synthetic. No customer files, production endpoints, proprietary namespaces, or personal data are included.</footer>
+</main>
+</body>
+</html>
