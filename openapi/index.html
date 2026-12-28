@@ -1,29 +1,349 @@
 ---
 layout: null
-title: Orders API Specification
+title: Orders API Reference
 permalink: /openapi/
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orders API Specification</title>
-    <style>
-        body { margin: 0; padding: 0; }
-    </style>
-    <script>
-    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-    posthog.init('phc_kkQFpC4Xr7f5ppH2cWgWxCvjsHbx7rWhtXCo4UWGsdbs', {
-        api_host: 'https://us.i.posthog.com',
-        defaults: '2026-08-30',
-        capture_exceptions: true,
-    })
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orders API reference: authentication, endpoints, request parameters, response examples and error codes.">
+  <title>Orders API | API Reference</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --primary: #3578e5;
+      --primary-soft: #ebf2fc;
+      --text: #1c1e21;
+      --muted: #606770;
+      --border: #e2e8f0;
+      --sidebar: #f7f8fa;
+      --surface: #fff;
+      --code: #f6f7f8;
+      --green: #16834a;
+      --red: #c62828;
+      --orange: #a65d00;
+      --shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--text); background: var(--surface); font: 15px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 28px; border-bottom: 1px solid var(--border); background: rgb(255 255 255 / 96%); position: sticky; top: 0; z-index: 20; }
+    .brand { color: #172033; font-size: 17px; font-weight: 750; letter-spacing: -.025em; white-space: nowrap; }
+    .brand-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 9px; border-radius: 7px; background: var(--primary); color: white; font-size: 14px; }
+    .toplinks { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .toplinks a { color: #394150; }
+    .toplinks .current { color: var(--primary); font-weight: 650; }
+    .top-spacer { flex: 1; }
+    .version { color: var(--muted); font-size: 12px; border: 1px solid var(--border); border-radius: 20px; padding: 3px 10px; }
+    .mobile-menu { display: none; border: 1px solid var(--border); background: white; border-radius: 6px; padding: 7px 10px; color: var(--text); }
+    .layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+    .sidebar { background: var(--sidebar); border-right: 1px solid var(--border); padding: 28px 16px 48px; }
+    .side-label { margin: 0 12px 10px; color: #697386; text-transform: uppercase; letter-spacing: .07em; font-size: 11px; font-weight: 750; }
+    .side-link { display: flex; align-items: center; gap: 9px; min-height: 36px; margin: 2px 0; padding: 7px 12px; border-radius: 6px; color: #303846; font-size: 13px; }
+    .side-link:hover { background: #edf1f7; text-decoration: none; }
+    .side-link.active { color: #1f5fbd; background: #e8f0fc; font-weight: 650; }
+    .side-sub { margin: 3px 0 16px 17px; padding-left: 12px; border-left: 1px solid #d9e0ea; }
+    .verb { display: inline-flex; min-width: 43px; justify-content: center; border-radius: 4px; padding: 1px 5px; font: 700 10px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .verb.get { color: #087443; background: #e5f6ed; }
+    .verb.post { color: #965000; background: #fff2d9; }
+    .content-wrap { min-width: 0; padding: 44px clamp(24px, 6vw, 88px) 80px; }
+    main { width: min(100%, 900px); margin: 0 auto; }
+    .eyebrow { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+    h1 { margin: 0 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.18; letter-spacing: -.035em; font-weight: 750; }
+    h2 { margin: 48px 0 14px; padding-bottom: 9px; border-bottom: 1px solid var(--border); font-size: 25px; letter-spacing: -.025em; line-height: 1.3; }
+    h3 { margin: 28px 0 10px; font-size: 18px; letter-spacing: -.015em; }
+    p { margin: 9px 0 16px; }
+    .lead { max-width: 760px; color: #454d5b; font-size: 16px; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 26px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; color: #4b5563; background: #fff; font-size: 12px; }
+    .pill.blue { color: #205eb7; border-color: #cbdcf7; background: #f4f8ff; }
+    .callout { margin: 22px 0; padding: 15px 18px; border-left: 4px solid var(--primary); border-radius: 4px; background: #f5f8fe; color: #354052; }
+    .callout strong { color: #1d355b; }
+    .base-url { overflow-wrap: anywhere; display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 7px; background: var(--code); color: #273449; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .operation { margin: 30px 0 46px; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 84px; }
+    .operation-head { padding: 17px 20px; background: #fbfcfe; border-bottom: 1px solid var(--border); }
+    .operation-title { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 5px; }
+    .operation-title h3 { margin: 0; font-size: 18px; }
+    .path { color: #263246; font: 600 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .operation-body { padding: 20px; }
+    .section-label { margin: 22px 0 9px; color: #555f70; font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .075em; }
+    .section-label:first-child { margin-top: 0; }
+    pre { position: relative; overflow-x: auto; margin: 10px 0 16px; padding: 17px 18px; border: 1px solid #e6e9ee; border-radius: 7px; background: #f7f8fa; color: #253247; font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    p code, li code, td code { padding: 2px 5px; border-radius: 4px; background: #f0f2f5; color: #374151; font-size: .9em; }
+    .copy { position: absolute; top: 8px; right: 8px; border: 1px solid #d7dce4; border-radius: 5px; padding: 4px 8px; background: white; color: #465166; font-size: 11px; cursor: pointer; }
+    .copy:hover { border-color: #9ab8e9; color: #205eb7; }
+    table { width: 100%; margin: 12px 0 22px; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f7f8fa; color: #424b5a; font-size: 12px; font-weight: 700; }
+    td:first-child { white-space: nowrap; }
+    .status-code { display: inline-block; min-width: 38px; color: #1d5eaa; font: 700 12px ui-monospace, monospace; }
+    .status-code.error { color: #a33b32; }
+    .muted { color: var(--muted); }
+    .footer-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 54px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .footer-nav a { display: block; max-width: 48%; padding: 12px 15px; border: 1px solid var(--border); border-radius: 7px; }
+    .footer-nav small { display: block; color: var(--muted); font-size: 11px; }
+    .footer-nav strong { display: block; margin-top: 3px; font-size: 13px; }
+    .mobile-only { display: none; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; position: absolute; top: 64px; left: 0; right: 0; z-index: 15; max-height: calc(100vh - 64px); overflow: auto; box-shadow: 0 8px 18px rgb(0 0 0 / 10%); }
+      .sidebar.open { display: block; }
+      .mobile-menu { display: inline-block; }
+      .content-wrap { padding: 32px 22px 60px; }
+      .topbar { gap: 14px; padding: 0 16px; }
+      .toplinks { gap: 14px; }
+    }
+    @media (max-width: 520px) {
+      .toplinks a:not(.current) { display: none; }
+      .version { display: none; }
+      .content-wrap { padding: 26px 16px 48px; }
+      .operation-body { padding: 15px; }
+      h2 { margin-top: 38px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_kkQFpC4Xr7f5ppH2cWgWxCvjsHbx7rWhtXCo4UWGsdbs",{api_host:"https://us.i.posthog.com",defaults:"2026-08-30",capture_exceptions:true});
+  </script>
 </head>
 <body>
-    <redoc spec-url="./openapi.yaml"></redoc>
-    <script src="https://cdn.jsdelivr.net/npm/redoc@2.5.0/bundles/redoc.standalone.js"></script>
+  <header class="topbar">
+    <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <a class="brand" href="../"><span class="brand-mark">A</span>API Docs</a>
+    <nav class="toplinks" aria-label="Top navigation">
+      <a class="current" href="./">API reference</a>
+      <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/quickstart.md">Quickstart</a>
+      <a href="./openapi.yaml">OpenAPI spec</a>
+    </nav>
+    <span class="top-spacer"></span>
+    <span class="version">v1.0.0</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="API navigation">
+      <p class="side-label">Getting started</p>
+      <a class="side-link active" href="#overview">Overview</a>
+      <a class="side-link" href="#authentication">Authentication</a>
+      <p class="side-label" style="margin-top:22px">Orders</p>
+      <div class="side-sub">
+        <a class="side-link" href="#list-orders"><span class="verb get">GET</span> /orders</a>
+        <a class="side-link" href="#create-order"><span class="verb post">POST</span> /orders</a>
+        <a class="side-link" href="#get-order"><span class="verb get">GET</span> /orders/{id}</a>
+      </div>
+      <p class="side-label">Reference</p>
+      <a class="side-link" href="#schemas">Schemas</a>
+      <a class="side-link" href="#errors">Errors</a>
+    </aside>
+
+    <div class="content-wrap">
+      <main>
+        <div class="eyebrow" id="overview">API reference <span aria-hidden="true">/</span> Orders</div>
+        <h1>Orders API</h1>
+        <p class="lead">Create orders and retrieve the orders that belong to the authenticated user.</p>
+        <div class="meta-row">
+          <span class="pill blue">OpenAPI 3.1</span>
+          <span class="pill">Version 1.0.0</span>
+          <span class="pill">Supabase Edge Function</span>
+        </div>
+
+        <h2>Base URL</h2>
+        <code class="base-url">https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api</code>
+        <div class="callout"><strong>Before you start</strong><br>Every request requires both an <code>apikey</code> header and a valid Supabase Auth access token in the <code>Authorization: Bearer</code> header. The examples below use placeholders, not real credentials.</div>
+
+        <h2 id="authentication">Authentication</h2>
+        <p>Send both headers with each request:</p>
+        <pre><button class="copy" type="button">Copy</button><code>apikey: &lt;SUPABASE_PUBLISHABLE_KEY&gt;
+Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
+        <p class="muted">The API returns only orders associated with the authenticated user. Keep access tokens and API keys out of source control and public examples.</p>
+
+        <h2>Endpoints</h2>
+
+        <section class="operation" id="list-orders">
+          <div class="operation-head">
+            <div class="operation-title"><span class="verb get">GET</span><h3>List orders</h3></div>
+            <div class="path">/orders</div>
+            <p class="muted">Returns the current user's orders, newest first.</p>
+          </div>
+          <div class="operation-body">
+            <div class="section-label">Query parameters</div>
+            <table>
+              <thead><tr><th>Name</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><code>limit</code></td><td>integer</td><td>50</td><td>Maximum number of orders to return. Range: 1–100.</td></tr>
+                <tr><td><code>offset</code></td><td>integer</td><td>0</td><td>Number of orders to skip. Must be 0 or greater.</td></tr>
+              </tbody>
+            </table>
+            <div class="section-label">Example request</div>
+            <pre><button class="copy" type="button">Copy</button><code>curl -X GET \
+  'https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api/orders?limit=50&offset=0' \
+  -H 'apikey: &lt;SUPABASE_PUBLISHABLE_KEY&gt;' \
+  -H 'Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;'</code></pre>
+            <div class="section-label">Responses</div>
+            <table>
+              <thead><tr><th>Code</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="status-code">200</span></td><td>Order collection returned successfully.</td></tr>
+                <tr><td><span class="status-code error">400</span></td><td>Invalid query parameters.</td></tr>
+                <tr><td><span class="status-code error">401</span></td><td>Missing or invalid authentication.</td></tr>
+                <tr><td><span class="status-code error">405</span></td><td>HTTP method is not supported.</td></tr>
+                <tr><td><span class="status-code error">500</span></td><td>Unexpected server-side error.</td></tr>
+              </tbody>
+            </table>
+            <div class="section-label">200 response · application/json</div>
+            <pre><button class="copy" type="button">Copy</button><code>[
+  {
+    "id": 1001,
+    "status": "pending",
+    "created_at": "2026-11-07T10:30:00Z"
+  }
+]</code></pre>
+          </div>
+        </section>
+
+        <section class="operation" id="create-order">
+          <div class="operation-head">
+            <div class="operation-title"><span class="verb post">POST</span><h3>Create an order</h3></div>
+            <div class="path">/orders</div>
+            <p class="muted">Creates an order for the authenticated user.</p>
+          </div>
+          <div class="operation-body">
+            <div class="section-label">Request body · application/json</div>
+            <table>
+              <thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+              <tbody><tr><td><code>status</code></td><td>string</td><td>Yes</td><td>Order status: <code>pending</code>, <code>shipped</code>, or <code>delivered</code>.</td></tr></tbody>
+            </table>
+            <div class="section-label">Example request</div>
+            <pre><button class="copy" type="button">Copy</button><code>curl -X POST \
+  'https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api/orders' \
+  -H 'Content-Type: application/json' \
+  -H 'apikey: &lt;SUPABASE_PUBLISHABLE_KEY&gt;' \
+  -H 'Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;' \
+  -d '{
+    "status": "pending"
+  }'</code></pre>
+            <div class="section-label">Responses</div>
+            <table>
+              <thead><tr><th>Code</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="status-code">201</span></td><td>Order created successfully.</td></tr>
+                <tr><td><span class="status-code error">400</span></td><td>Invalid JSON, missing status, unsupported status, or unexpected fields.</td></tr>
+                <tr><td><span class="status-code error">401</span></td><td>Missing or invalid authentication.</td></tr>
+                <tr><td><span class="status-code error">403</span></td><td>Authenticated user is not allowed to create orders.</td></tr>
+                <tr><td><span class="status-code error">405</span></td><td>HTTP method is not supported.</td></tr>
+                <tr><td><span class="status-code error">500</span></td><td>Unexpected server-side error.</td></tr>
+              </tbody>
+            </table>
+            <div class="section-label">201 response · application/json</div>
+            <pre><button class="copy" type="button">Copy</button><code>{
+  "id": 1003,
+  "status": "pending",
+  "created_at": "2026-11-07T10:30:00Z"
+}</code></pre>
+            <p class="muted">The server generates <code>id</code> and <code>created_at</code>. They are not accepted in the request body.</p>
+          </div>
+        </section>
+
+        <section class="operation" id="get-order">
+          <div class="operation-head">
+            <div class="operation-title"><span class="verb get">GET</span><h3>Get an order</h3></div>
+            <div class="path">/orders/{id}</div>
+            <p class="muted">Returns one order by its numeric identifier, if it belongs to the authenticated user.</p>
+          </div>
+          <div class="operation-body">
+            <div class="section-label">Path parameters</div>
+            <table>
+              <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+              <tbody><tr><td><code>id</code></td><td>integer</td><td>Yes</td><td>Positive integer order identifier. Example: <code>1001</code>.</td></tr></tbody>
+            </table>
+            <div class="section-label">Example request</div>
+            <pre><button class="copy" type="button">Copy</button><code>curl -X GET \
+  'https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api/orders/1001' \
+  -H 'apikey: &lt;SUPABASE_PUBLISHABLE_KEY&gt;' \
+  -H 'Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;'</code></pre>
+            <div class="section-label">Responses</div>
+            <table>
+              <thead><tr><th>Code</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><span class="status-code">200</span></td><td>Order found.</td></tr>
+                <tr><td><span class="status-code error">400</span></td><td>Order ID is not a positive integer.</td></tr>
+                <tr><td><span class="status-code error">401</span></td><td>Missing or invalid authentication.</td></tr>
+                <tr><td><span class="status-code error">404</span></td><td>Order does not exist or is not visible to the current user.</td></tr>
+                <tr><td><span class="status-code error">405</span></td><td>HTTP method is not supported.</td></tr>
+                <tr><td><span class="status-code error">500</span></td><td>Unexpected server-side error.</td></tr>
+              </tbody>
+            </table>
+            <div class="section-label">200 response · application/json</div>
+            <pre><button class="copy" type="button">Copy</button><code>{
+  "id": 1001,
+  "status": "pending",
+  "created_at": "2026-11-07T10:30:00Z"
+}</code></pre>
+          </div>
+        </section>
+
+        <h2 id="schemas">Schemas</h2>
+        <h3>Order</h3>
+        <table>
+          <thead><tr><th>Field</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>integer</td><td>Server-generated positive order identifier.</td></tr>
+            <tr><td><code>status</code></td><td>string</td><td><code>pending</code>, <code>shipped</code>, or <code>delivered</code>.</td></tr>
+            <tr><td><code>created_at</code></td><td>date-time</td><td>Server-generated creation timestamp.</td></tr>
+          </tbody>
+        </table>
+        <h3 id="errors">Errors</h3>
+        <p>Error responses use <code>application/problem+json</code> and follow RFC 9457 Problem Details.</p>
+        <pre><button class="copy" type="button">Copy</button><code>{
+  "type": "urn:orders-api:problems:400",
+  "title": "Invalid request",
+  "status": 400,
+  "detail": "The request body or query parameters are invalid."
+}</code></pre>
+        <p>Common error statuses: <strong>400</strong> invalid request, <strong>401</strong> unauthorized, <strong>403</strong> forbidden, <strong>404</strong> order not found or not visible, <strong>405</strong> method not allowed, and <strong>500</strong> server error.</p>
+
+        <div class="footer-nav">
+          <a href="https://github.com/ekatmoz88-alt/api-docs-portfolio-v2/blob/main/quickstart.md"><small>GETTING STARTED</small><strong>Quickstart →</strong></a>
+          <a href="./openapi.yaml"><small>MACHINE-READABLE CONTRACT</small><strong>OpenAPI specification →</strong></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const sidebar = document.getElementById("sidebar");
+    menuToggle.addEventListener("click", () => {
+      const open = sidebar.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".side-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        document.querySelectorAll(".side-link").forEach((item) => item.classList.remove("active"));
+        link.classList.add("active");
+        sidebar.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.querySelectorAll("pre").forEach((block) => {
+      const button = block.querySelector(".copy");
+      const code = block.querySelector("code");
+      if (!button || !code) return;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = "Copied";
+          window.setTimeout(() => { button.textContent = "Copy"; }, 1400);
+        } catch {
+          button.textContent = "Select code";
+        }
+      });
+    });
+  </script>
 </body>
 </html>
