@@ -14,3 +14,9 @@ exclude:
   - node_modules/
   - vendor/
   - .github/
+
+defaults:
+  - scope:
+      path: "soap-mock-explorer"
+    values:
+      render_with_liquid: false
