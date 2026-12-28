@@ -29,7 +29,7 @@ const validateCase = validatorFor('Case');
 const validateCaseInput = validatorFor('CaseInput');
 const validateProblem = validatorFor('ProblemDetails');
 
-test('Orders API publishes exactly three CORE_CASE adapter operations', () => {
+test('Orders API publishes exactly three LEGACY_ENTITY adapter operations', () => {
   assert.equal(contract.openapi, '3.1.0');
   assert.ok(contract.paths['/orders']?.get);
   assert.ok(contract.paths['/orders']?.post);
@@ -40,7 +40,7 @@ test('Orders API publishes exactly three CORE_CASE adapter operations', () => {
     contract.paths['/orders'].post.operationId,
     contract.paths['/orders/{id}'].get.operationId,
   ], ['listOrders', 'createOrder', 'getOrderById']);
-  assert.match(contract.info.description, /CORE_CASE/);
+  assert.match(contract.info.description, /LEGACY_ENTITY/);
 });
 
 test('Orders API requires both Supabase API key and bearer authentication', () => {
@@ -69,7 +69,7 @@ test('operations bind their request and response schemas to the shared component
   }
 });
 
-test('Case schema accepts the adapted CORE_CASE representation and rejects extra fields', () => {
+test('Case schema accepts the adapted LEGACY_ENTITY representation and rejects extra fields', () => {
   const valid = {
     id: 1001, version: 1, invalid: false, in_checklist: false,
     case_type_id: 2, department_id: 7, case_status_id: 3,

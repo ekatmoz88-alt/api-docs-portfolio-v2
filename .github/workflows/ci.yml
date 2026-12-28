@@ -153,9 +153,14 @@ jobs:
       - name: Reject known customer-specific identifiers
         run: |
           set -euo pipefail
-          if grep -RniE 'fms\.gov\.ru|dat\.umms|CORE_CASE|CORE_PERSON|PersonSearchTest|umms-enterprise-soap-client' \
+          if grep -RniE 'fms\.gov\.ru|dat\.umms|CORE_PERSON|PersonSearchTest|umms-enterprise-soap-client' \
             --exclude=ci.yml --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=_site .; then
             echo "Customer-specific identifier found in the public portfolio." >&2
+            exit 1
+          fi
+          legacy_pattern='CORE''_CASE|Terri''tory|CASE''_STATUS_ID|CREATE''_DATE|USER''_ID'
+          if grep -RnE "$legacy_pattern" --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=_site .; then
+            echo "Legacy internal identifier found in the public portfolio." >&2
             exit 1
           fi
 

@@ -1,4 +1,4 @@
-// /orders is the public REST name for the adapted Territory CORE_CASE resource.
+// /orders is the public REST name for the adapted Legacy Domain LEGACY_ENTITY resource.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",

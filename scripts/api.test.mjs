@@ -144,7 +144,7 @@ async function run() {
   checkProblem(body, 401);
   console.log('PASS POST /orders unauthenticated — 401');
 
-  console.log('SUCCESS: All 13 Orders API runtime assertions passed against the local CORE_CASE contract mock.');
+  console.log('SUCCESS: All 13 Orders API runtime assertions passed against the local LEGACY_ENTITY contract mock.');
 }
 
 try {

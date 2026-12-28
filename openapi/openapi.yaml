@@ -2,19 +2,19 @@ openapi: 3.1.0
 info:
   title: Orders API
   version: 1.1.0
-  summary: Authenticated REST adapter for Territory cases.
+  summary: Authenticated REST adapter for Legacy Domain cases.
   description: |
     A portfolio API implemented as a Supabase Edge Function.
     The public resource name `/orders` is retained for compatibility, but its
     records are stored in the adapted `public.cases` table and contain selected
-    fields from the logical `CORE_CASE` entity in the Territory legacy model.
+    fields from the logical `LEGACY_ENTITY` entity in the Legacy Domain legacy model.
     Legacy lookup IDs are retained as numeric references; lookup tables are
     outside the scope of this first API version.
 
     This is an API/database adaptation, not a claim that the Supabase table is
     a byte-for-byte copy of the historical Oracle table. In particular,
     `owner_id` is a technical Supabase ownership field and is not the legacy
-    `CORE_CASE.USER_ID`.
+    `LEGACY_ENTITY.LEGACY_ACCOUNT_ID`.
 
     Supply both the Supabase publishable API key in the `apikey` header and
     a Supabase Auth access token in the `Authorization: Bearer` header.
@@ -28,13 +28,13 @@ security:
     bearerAuth: []
 tags:
   - name: Orders
-    description: REST adapter for CORE_CASE records owned by the authenticated user.
+    description: REST adapter for LEGACY_ENTITY records owned by the authenticated user.
 paths:
   /orders:
     get:
       tags: [Orders]
       summary: List the current user's cases
-      description: Returns adapted CORE_CASE records, newest first.
+      description: Returns adapted LEGACY_ENTITY records, newest first.
       operationId: listOrders
       parameters:
         - name: limit
@@ -89,7 +89,7 @@ paths:
     post:
       tags: [Orders]
       summary: Create a case
-      description: Creates an adapted CORE_CASE record for the authenticated user.
+      description: Creates an adapted LEGACY_ENTITY record for the authenticated user.
       operationId: createOrder
       requestBody:
         required: true
@@ -133,7 +133,7 @@ paths:
     get:
       tags: [Orders]
       summary: Get one of the current user's cases
-      description: Returns one adapted CORE_CASE record. Users cannot retrieve another user's records.
+      description: Returns one adapted LEGACY_ENTITY record. Users cannot retrieve another user's records.
       operationId: getOrderById
       parameters:
         - name: id
@@ -181,7 +181,7 @@ components:
   schemas:
     Case:
       type: object
-      description: Adapted representation of selected fields from the logical CORE_CASE entity.
+      description: Adapted representation of selected fields from the logical LEGACY_ENTITY entity.
       additionalProperties: false
       properties:
         id:
@@ -212,14 +212,14 @@ components:
           format: int64
           minimum: 1
           description: >-
-            API mapping for logical CORE_CASE.CASE_STATUS_ID. The recovered
+            API mapping for logical LEGACY_ENTITY.RECORD_STATUS_ID. The recovered
             physical inventory uses a different STATUS_ID label; no live
             Oracle schema was available to resolve the difference.
         created_at:
           type: string
           format: date-time
           readOnly: true
-          description: API mapping of logical CORE_CASE.CREATE_DATE.
+          description: API mapping of logical LEGACY_ENTITY.RECORD_CREATED_AT.
         invalid_at:
           type: [string, 'null']
           format: date-time
@@ -235,7 +235,7 @@ components:
       required: [id, version, invalid, in_checklist, case_type_id, department_id, case_status_id, created_at, invalid_at, case_number, archive_case_number, description]
     CaseInput:
       type: object
-      description: Fields accepted to create an adapted CORE_CASE record. IDs, owner and version are server-generated or server-controlled.
+      description: Fields accepted to create an adapted LEGACY_ENTITY record. IDs, owner and version are server-generated or server-controlled.
       additionalProperties: false
       properties:
         case_type_id:

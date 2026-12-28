@@ -57,7 +57,7 @@ The response contains an `access_token`. Use that value as the Bearer token in t
 
 ## 3. List cases
 
-`GET /orders` returns the authenticated user's adapted case records, newest first. The public route name `/orders` is retained, but records map to the logical legacy entity `CORE_CASE` and are stored in the new Supabase table `public.cases`. Pagination is controlled by `limit` (1–100, default 50) and `offset` (default 0).
+`GET /orders` returns the authenticated user's adapted case records, newest first. The public route name `/orders` is retained, but records map to the logical legacy entity `LEGACY_ENTITY` and are stored in the new Supabase table `public.cases`. Pagination is controlled by `limit` (1–100, default 50) and `offset` (default 0).
 
 ```bash
 curl --request GET \
@@ -91,7 +91,7 @@ An empty array means the current user has no cases yet.
 
 ## 4. Create a case
 
-`POST /orders` creates an adapted `CORE_CASE` record for the authenticated user. Required fields are positive integer reference IDs: `case_type_id`, `department_id`, and `case_status_id`. Optional fields are `invalid`, `in_checklist`, `invalid_at`, `case_number`, `archive_case_number`, and `description`.
+`POST /orders` creates an adapted `LEGACY_ENTITY` record for the authenticated user. Required fields are positive integer reference IDs: `case_type_id`, `department_id`, and `case_status_id`. Optional fields are `invalid`, `in_checklist`, `invalid_at`, `case_number`, `archive_case_number`, and `description`.
 
 ```bash
 curl --request POST \
@@ -169,7 +169,7 @@ Example:
 
 ## 7. Data model boundary
 
-`public.cases` is a new API adapter for selected fields from the logical `CORE_CASE` model, not a verified physical copy of the historical Oracle table. Lookup IDs are stored as numeric references; their lookup tables are not included in this first version. The API maps logical `CREATE_DATE` to `created_at`. The logical model calls the status reference `CASE_STATUS_ID`, while the recovered physical inventory uses `STATUS_ID`; this difference is intentionally documented and has not been verified against a live Oracle database. `owner_id` is a technical Supabase ownership field and is not the legacy `USER_ID`.
+`public.cases` is a new API adapter for selected fields from the logical `LEGACY_ENTITY` model, not a verified physical copy of the historical Oracle table. Lookup IDs are stored as numeric references; their lookup tables are not included in this first version. The API maps logical `RECORD_CREATED_AT` to `created_at`. The logical model calls the status reference `RECORD_STATUS_ID`, while the recovered physical inventory uses `STATUS_ID`; this difference is intentionally documented and has not been verified against a live Oracle database. `owner_id` is a technical Supabase ownership field and is not the legacy `LEGACY_ACCOUNT_ID`.
 
 ## 8. Data access and security
 

@@ -145,7 +145,7 @@ permalink: /openapi/
       <main>
         <div class="eyebrow" id="overview">API reference <span aria-hidden="true">/</span> Orders</div>
         <h1>Orders API</h1>
-        <p class="lead">A small REST adapter for cases from the legacy Territory system. The public path remains /orders, while records map selected fields from the logical CORE_CASE entity.</p>
+        <p class="lead">A small REST adapter for cases from the legacy Legacy Domain system. The public path remains /orders, while records map selected fields from the logical LEGACY_ENTITY entity.</p>
         <div class="meta-row">
           <span class="pill blue">OpenAPI 3.1</span>
           <span class="pill">Version 1.1.0</span>
@@ -168,7 +168,7 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
           <div class="operation-head">
             <div class="operation-title"><span class="verb get">GET</span><h3>List cases</h3></div>
             <div class="path">/orders</div>
-            <p class="muted">Returns the current user's adapted CORE_CASE records, newest first.</p>
+            <p class="muted">Returns the current user's adapted LEGACY_ENTITY records, newest first.</p>
           </div>
           <div class="operation-body">
             <div class="section-label">Query parameters</div>
@@ -219,7 +219,7 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
           <div class="operation-head">
             <div class="operation-title"><span class="verb post">POST</span><h3>Create a case</h3></div>
             <div class="path">/orders</div>
-            <p class="muted">Creates an adapted CORE_CASE record for the authenticated user.</p>
+            <p class="muted">Creates an adapted LEGACY_ENTITY record for the authenticated user.</p>
           </div>
           <div class="operation-body">
             <div class="section-label">Request body · application/json</div>
@@ -228,7 +228,7 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
               <tbody>
                 <tr><td><code>case_type_id</code></td><td>integer</td><td>Yes</td><td>Legacy case type reference ID.</td></tr>
                 <tr><td><code>department_id</code></td><td>integer</td><td>Yes</td><td>Legacy department reference ID.</td></tr>
-                <tr><td><code>case_status_id</code></td><td>integer</td><td>Yes</td><td>Logical CORE_CASE status reference ID; physical inventory uses a different STATUS_ID label.</td></tr>
+                <tr><td><code>case_status_id</code></td><td>integer</td><td>Yes</td><td>Logical LEGACY_ENTITY status reference ID; physical inventory uses a different STATUS_ID label.</td></tr>
                 <tr><td><code>invalid</code></td><td>boolean</td><td>No</td><td>Defaults to false.</td></tr>
                 <tr><td><code>in_checklist</code></td><td>boolean</td><td>No</td><td>Defaults to false.</td></tr>
                 <tr><td><code>invalid_at</code></td><td>date-time or null</td><td>No</td><td>Invalidation timestamp.</td></tr>
@@ -286,7 +286,7 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
           <div class="operation-head">
             <div class="operation-title"><span class="verb get">GET</span><h3>Get a case</h3></div>
             <div class="path">/orders/{id}</div>
-            <p class="muted">Returns one adapted CORE_CASE record by its numeric identifier, if it belongs to the authenticated user.</p>
+            <p class="muted">Returns one adapted LEGACY_ENTITY record by its numeric identifier, if it belongs to the authenticated user.</p>
           </div>
           <div class="operation-body">
             <div class="section-label">Path parameters</div>
@@ -340,8 +340,8 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
             <tr><td><code>in_checklist</code></td><td>boolean</td><td>Whether the applicant is in the checklist.</td></tr>
             <tr><td><code>case_type_id</code></td><td>integer</td><td>Legacy case type reference ID.</td></tr>
             <tr><td><code>department_id</code></td><td>integer</td><td>Legacy department reference ID.</td></tr>
-            <tr><td><code>case_status_id</code></td><td>integer</td><td>Logical CORE_CASE.CASE_STATUS_ID mapping.</td></tr>
-            <tr><td><code>created_at</code></td><td>date-time</td><td>API mapping of logical CORE_CASE.CREATE_DATE.</td></tr>
+            <tr><td><code>case_status_id</code></td><td>integer</td><td>Logical LEGACY_ENTITY.RECORD_STATUS_ID mapping.</td></tr>
+            <tr><td><code>created_at</code></td><td>date-time</td><td>API mapping of logical LEGACY_ENTITY.RECORD_CREATED_AT.</td></tr>
             <tr><td><code>invalid_at</code></td><td>date-time or null</td><td>Invalidation timestamp.</td></tr>
             <tr><td><code>case_number</code></td><td>string or null</td><td>Case number.</td></tr>
             <tr><td><code>archive_case_number</code></td><td>string or null</td><td>Archive case number.</td></tr>
@@ -349,7 +349,7 @@ Authorization: Bearer &lt;SUPABASE_ACCESS_TOKEN&gt;</code></pre>
           </tbody>
         </table>
         <h3 id="errors">Errors</h3>
-        <p>Error responses use <code>application/problem+json</code> and follow RFC 9457 Problem Details. The legacy logical model is adapted: <code>case_status_id</code> follows <code>CORE_CASE.CASE_STATUS_ID</code>, while the physical inventory uses the label <code>STATUS_ID</code>. No Oracle live schema was available for verification.</p>
+        <p>Error responses use <code>application/problem+json</code> and follow RFC 9457 Problem Details. The legacy logical model is adapted: <code>case_status_id</code> follows <code>LEGACY_ENTITY.RECORD_STATUS_ID</code>, while the physical inventory uses the label <code>STATUS_ID</code>. No Oracle live schema was available for verification.</p>
         <pre><button class="copy" type="button">Copy</button><code>{
   "type": "urn:orders-api:problems:400",
   "title": "Invalid request",

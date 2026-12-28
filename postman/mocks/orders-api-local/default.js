@@ -1,5 +1,5 @@
 /**
- * Local Postman mock for the three-route CORE_CASE adapter.
+ * Local Postman mock for the three-route LEGACY_ENTITY adapter.
  * All sample records are synthetic.
  */
 const http = require('http');
