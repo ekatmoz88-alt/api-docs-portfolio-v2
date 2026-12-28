@@ -25,24 +25,22 @@ function resolveLocalRef(ref) {
   }, contract);
 }
 
-const validateOrder = validatorFor('Order');
-const validateOrderInput = validatorFor('OrderInput');
+const validateCase = validatorFor('Case');
+const validateCaseInput = validatorFor('CaseInput');
 const validateProblem = validatorFor('ProblemDetails');
-const validateStatus = validatorFor('OrderStatus');
 
-test('Orders API publishes the expected OpenAPI 3.1 operations', () => {
+test('Orders API publishes exactly three CORE_CASE adapter operations', () => {
   assert.equal(contract.openapi, '3.1.0');
   assert.ok(contract.paths['/orders']?.get);
   assert.ok(contract.paths['/orders']?.post);
   assert.ok(contract.paths['/orders/{id}']?.get);
-  assert.deepEqual(
-    [
-      contract.paths['/orders'].get.operationId,
-      contract.paths['/orders'].post.operationId,
-      contract.paths['/orders/{id}'].get.operationId,
-    ],
-    ['listOrders', 'createOrder', 'getOrderById'],
-  );
+  assert.deepEqual(Object.keys(contract.paths).sort(), ['/orders', '/orders/{id}']);
+  assert.deepEqual([
+    contract.paths['/orders'].get.operationId,
+    contract.paths['/orders'].post.operationId,
+    contract.paths['/orders/{id}'].get.operationId,
+  ], ['listOrders', 'createOrder', 'getOrderById']);
+  assert.match(contract.info.description, /CORE_CASE/);
 });
 
 test('Orders API requires both Supabase API key and bearer authentication', () => {
@@ -55,50 +53,48 @@ test('operations bind their request and response schemas to the shared component
   const list = contract.paths['/orders'].get;
   const create = contract.paths['/orders'].post;
   const getOne = contract.paths['/orders/{id}'].get;
-
-  assert.equal(list.responses['200'].content['application/json'].schema.type, 'array');
-  assert.equal(list.responses['200'].content['application/json'].schema.items.$ref, '#/components/schemas/Order');
+  assert.equal(list.responses['200'].content['application/json'].schema.items.$ref, '#/components/schemas/Case');
   assert.equal(create.requestBody.required, true);
-  assert.equal(create.requestBody.content['application/json'].schema.$ref, '#/components/schemas/OrderInput');
-  assert.equal(create.responses['201'].content['application/json'].schema.$ref, '#/components/schemas/Order');
+  assert.equal(create.requestBody.content['application/json'].schema.$ref, '#/components/schemas/CaseInput');
+  assert.equal(create.responses['201'].content['application/json'].schema.$ref, '#/components/schemas/Case');
   assert.equal(getOne.parameters[0].in, 'path');
   assert.equal(getOne.parameters[0].required, true);
-  assert.equal(getOne.responses['200'].content['application/json'].schema.$ref, '#/components/schemas/Order');
-
+  assert.equal(getOne.responses['200'].content['application/json'].schema.$ref, '#/components/schemas/Case');
   for (const operation of [list, create, getOne]) {
     for (const status of ['400', '401']) {
-      const responseEntry = operation.responses[status];
-      const response = responseEntry.$ref ? resolveLocalRef(responseEntry.$ref) : responseEntry;
+      const entry = operation.responses[status];
+      const response = entry.$ref ? resolveLocalRef(entry.$ref) : entry;
       assert.equal(response.content['application/problem+json'].schema.$ref, '#/components/schemas/ProblemDetails');
     }
   }
 });
 
-test('Order schema accepts a complete order and rejects missing or extra fields', () => {
+test('Case schema accepts the adapted CORE_CASE representation and rejects extra fields', () => {
   const valid = {
-    id: 1001,
-    status: 'pending',
-    created_at: '2026-11-07T10:30:00Z',
+    id: 1001, version: 1, invalid: false, in_checklist: false,
+    case_type_id: 2, department_id: 7, case_status_id: 3,
+    created_at: '2026-11-07T10:30:00Z', invalid_at: null,
+    case_number: 'CASE-2026-001', archive_case_number: null,
+    description: 'Synthetic demonstration case',
   };
-  assert.equal(validateOrder(valid), true, JSON.stringify(validateOrder.errors));
-  assert.equal(validateOrder({ id: 1001, status: 'pending' }), false);
-  assert.equal(validateOrder({ ...valid, customer_secret: 'not-allowed' }), false);
+  assert.equal(validateCase(valid), true, JSON.stringify(validateCase.errors));
+  assert.equal(validateCase({ ...valid, owner_id: 'not-public' }), false);
+  assert.equal(validateCase({ ...valid, version: 0 }), false);
 });
 
-test('OrderInput accepts only a supported status', () => {
-  assert.equal(validateOrderInput({ status: 'pending' }), true);
-  assert.equal(validateOrderInput({ status: 'unknown' }), false);
-  assert.equal(validateOrderInput({ status: 'pending', id: 99 }), false);
-  assert.equal(validateStatus('shipped'), true);
-  assert.equal(validateStatus('cancelled'), false);
+test('CaseInput requires legacy reference IDs and rejects server-controlled fields', () => {
+  const valid = { case_type_id: 2, department_id: 7, case_status_id: 3, description: 'Synthetic case' };
+  assert.equal(validateCaseInput(valid), true, JSON.stringify(validateCaseInput.errors));
+  assert.equal(validateCaseInput({ case_type_id: 2, department_id: 7 }), false);
+  assert.equal(validateCaseInput({ ...valid, id: 1001 }), false);
+  assert.equal(validateCaseInput({ ...valid, owner_id: 'forged' }), false);
+  assert.equal(validateCaseInput({ ...valid, description: 'x'.repeat(4001) }), false);
 });
 
 test('ProblemDetails follows the documented error shape', () => {
   assert.equal(validateProblem({
-    type: 'urn:orders-api:problems:404',
-    title: 'Order not found',
-    status: 404,
-    detail: 'No order was found for the supplied identifier.',
-  }), true, JSON.stringify(validateProblem.errors));
+    type: 'urn:orders-api:problems:404', title: 'Order not found', status: 404,
+    detail: 'No case was found for the supplied identifier.',
+  }), true);
   assert.equal(validateProblem({ title: 'Not found', status: 404 }), false);
 });

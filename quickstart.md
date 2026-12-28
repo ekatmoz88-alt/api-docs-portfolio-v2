@@ -55,9 +55,9 @@ curl --request POST \
 
 The response contains an `access_token`. Use that value as the Bearer token in the requests below. Treat it as a credential and do not commit it to source control.
 
-## 3. List your orders
+## 3. List cases
 
-`GET /orders` returns the authenticated user's orders, newest first. Pagination is controlled by `limit` (1–100, default 50) and `offset` (default 0).
+`GET /orders` returns the authenticated user's adapted case records, newest first. The public route name `/orders` is retained, but records map to the logical legacy entity `CORE_CASE` and are stored in the new Supabase table `public.cases`. Pagination is controlled by `limit` (1–100, default 50) and `offset` (default 0).
 
 ```bash
 curl --request GET \
@@ -72,17 +72,26 @@ A successful response is `200 OK` with a JSON array:
 [
   {
     "id": 1001,
-    "status": "pending",
-    "created_at": "2026-11-07T10:30:00Z"
+    "version": 1,
+    "invalid": false,
+    "in_checklist": false,
+    "case_type_id": 2,
+    "department_id": 7,
+    "case_status_id": 3,
+    "created_at": "2026-11-07T10:30:00Z",
+    "invalid_at": null,
+    "case_number": "CASE-2026-001",
+    "archive_case_number": null,
+    "description": "Synthetic demonstration case"
   }
 ]
 ```
 
-An empty array means the current user has no orders yet.
+An empty array means the current user has no cases yet.
 
-## 4. Create an order
+## 4. Create a case
 
-`POST /orders` creates an order for the authenticated user. The only accepted request field is `status`. Allowed values are `pending`, `shipped`, and `delivered`.
+`POST /orders` creates an adapted `CORE_CASE` record for the authenticated user. Required fields are positive integer reference IDs: `case_type_id`, `department_id`, and `case_status_id`. Optional fields are `invalid`, `in_checklist`, `invalid_at`, `case_number`, `archive_case_number`, and `description`.
 
 ```bash
 curl --request POST \
@@ -91,25 +100,38 @@ curl --request POST \
   --header "Authorization: Bearer YOUR_ACCESS_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{
-    "status": "pending"
+    "case_type_id": 2,
+    "department_id": 7,
+    "case_status_id": 3,
+    "case_number": "CASE-2026-001",
+    "description": "Synthetic demonstration case"
   }'
 ```
 
-A successful request returns `201 Created` and the new order:
+A successful request returns `201 Created` and the new case:
 
 ```json
 {
   "id": 1003,
-  "status": "pending",
-  "created_at": "2026-11-07T10:30:00Z"
+  "version": 1,
+  "invalid": false,
+  "in_checklist": false,
+  "case_type_id": 2,
+  "department_id": 7,
+  "case_status_id": 3,
+  "created_at": "2026-11-07T10:30:00Z",
+  "invalid_at": null,
+  "case_number": "CASE-2026-001",
+  "archive_case_number": null,
+  "description": "Synthetic demonstration case"
 }
 ```
 
-The database assigns the identifier, owner, and creation timestamp. The client must not submit `id` or `user_id`.
+The database assigns the identifier, owner, version, and creation timestamp. The client must not submit `id`, `owner_id`, `version`, or `created_at`.
 
-## 5. Get an order by ID
+## 5. Get a case by ID
 
-`GET /orders/{id}` returns one order if it belongs to the authenticated user.
+`GET /orders/{id}` returns one case if it belongs to the authenticated user.
 
 ```bash
 curl --request GET \
@@ -118,7 +140,7 @@ curl --request GET \
   --header "Authorization: Bearer YOUR_ACCESS_TOKEN"
 ```
 
-The API returns `404 Not Found` if the order does not exist or is not visible to the current user.
+The API returns `404 Not Found` if the case does not exist or is not visible to the current user.
 
 ## 6. Error responses
 
@@ -126,11 +148,12 @@ Errors use the `application/problem+json` media type and the RFC 9457 Problem De
 
 | HTTP status | Meaning |
 |---|---|
-| `400` | Invalid JSON, order status, ID, or pagination values |
+| `400` | Invalid JSON, case fields, ID, or pagination values |
 | `401` | Missing, invalid, or expired access token |
-| `403` | The authenticated user is not allowed to create orders |
-| `404` | Order not found or not visible to the current user |
+| `403` | The authenticated user is not allowed to create cases |
+| `404` | Case not found or not visible to the current user |
 | `405` | HTTP method not supported for the route |
+| `413` | Request body exceeds 10000 bytes |
 | `500` | Server or database error |
 
 Example:
@@ -138,21 +161,25 @@ Example:
 ```json
 {
   "type": "urn:orders-api:problems:400",
-  "title": "Invalid order",
+  "title": "Invalid case",
   "status": 400,
-  "detail": "status is required and must be pending, shipped, or delivered. No other fields are accepted."
+  "detail": "case_type_id, department_id and case_status_id must be positive integers. Optional fields must match the documented types and lengths."
 }
 ```
 
-## 7. Data access and security
+## 7. Data model boundary
 
-- Each order is associated with the authenticated Supabase user.
+`public.cases` is a new API adapter for selected fields from the logical `CORE_CASE` model, not a verified physical copy of the historical Oracle table. Lookup IDs are stored as numeric references; their lookup tables are not included in this first version. The API maps logical `CREATE_DATE` to `created_at`. The logical model calls the status reference `CASE_STATUS_ID`, while the recovered physical inventory uses `STATUS_ID`; this difference is intentionally documented and has not been verified against a live Oracle database. `owner_id` is a technical Supabase ownership field and is not the legacy `USER_ID`.
+
+## 8. Data access and security
+
+- Each case is associated with the authenticated Supabase user.
 - PostgreSQL Row Level Security restricts reads and inserts to that owner.
 - The Edge Function validates the access token with Supabase Auth.
-- The API never accepts a client-supplied `user_id`.
+- The API never accepts a client-supplied `owner_id`.
 - The publishable key identifies the Supabase project; it is not a substitute for user authentication.
 
-## 8. OpenAPI reference
+## 9. OpenAPI reference
 
 Explore the [interactive API reference (Redoc)]({{ '/openapi/' | relative_url }}) or inspect the raw [OpenAPI 3.1 YAML specification]({{ '/openapi/openapi.yaml' | relative_url }}) for the complete contract, request schemas, responses, and authentication requirements.
 

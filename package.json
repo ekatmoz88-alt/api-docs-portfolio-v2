@@ -13,7 +13,8 @@
     "test:validator": "node --test scripts/validate-examples.test.js",
     "test:orders-contract": "node --test scripts/orders-contract.test.mjs",
     "test:orders-api": "node scripts/api.test.mjs",
-    "test": "bash scripts/test.sh"
+    "test": "bash scripts/test.sh",
+    "check:orders-reference": "node scripts/check-orders-reference.mjs"
   },
   "devDependencies": {
     "@redocly/cli": "2.72.1",

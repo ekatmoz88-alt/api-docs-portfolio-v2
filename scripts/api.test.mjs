@@ -26,11 +26,14 @@ async function jsonResponse(path, expectedStatus, options = {}) {
   return body;
 }
 
-function checkOrder(order) {
-  assert.equal(typeof order.id, 'number');
-  assert.ok(['pending', 'shipped', 'delivered'].includes(order.status));
-  assert.equal(typeof order.created_at, 'string');
-  assert.doesNotThrow(() => new Date(order.created_at).toISOString());
+function checkCase(record) {
+  assert.equal(typeof record.id, 'number');
+  assert.equal(typeof record.version, 'number');
+  assert.equal(typeof record.invalid, 'boolean');
+  assert.equal(typeof record.in_checklist, 'boolean');
+  for (const key of ['case_type_id', 'department_id', 'case_status_id']) assert.ok(Number.isSafeInteger(record[key]) && record[key] > 0);
+  assert.equal(typeof record.created_at, 'string');
+  assert.doesNotThrow(() => new Date(record.created_at).toISOString());
 }
 
 function checkProblem(body, status) {
@@ -61,12 +64,12 @@ async function run() {
 
   let body = await jsonResponse('/orders', 200);
   assert.ok(Array.isArray(body));
-  body.forEach(checkOrder);
-  console.log('PASS GET /orders — 200 and Order[] response');
+  body.forEach(checkCase);
+  console.log('PASS GET /orders — 200 and Case[] response');
 
   body = await jsonResponse('/orders?limit=1&offset=0', 200);
   assert.equal(body.length, 1);
-  checkOrder(body[0]);
+  checkCase(body[0]);
   console.log('PASS GET /orders pagination — 200');
 
   body = await jsonResponse('/orders?limit=0', 400);
@@ -76,26 +79,34 @@ async function run() {
   body = await jsonResponse('/orders', 201, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status: 'pending' }),
+    body: JSON.stringify({ case_type_id: 2, department_id: 7, case_status_id: 3, description: 'Synthetic test case' }),
   });
-  checkOrder(body);
-  console.log('PASS POST /orders — 201 and Order response');
+  checkCase(body);
+  console.log('PASS POST /orders — 201 and Case response');
 
   body = await jsonResponse('/orders', 400, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status: 'unknown' }),
+    body: JSON.stringify({ case_type_id: 2, department_id: 7 }),
   });
   checkProblem(body, 400);
-  console.log('PASS POST /orders invalid status — 400');
+  console.log('PASS POST /orders missing required case_status_id — 400');
 
   body = await jsonResponse('/orders', 400, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ status: 'pending', id: 10 }),
+    body: JSON.stringify({ case_type_id: 2, department_id: 7, case_status_id: 3, id: 10 }),
   });
   checkProblem(body, 400);
   console.log('PASS POST /orders rejects unknown fields — 400');
+
+  body = await jsonResponse('/orders', 413, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-mock-response-code': '413' },
+    body: JSON.stringify({ case_type_id: 2, department_id: 7, case_status_id: 3 }),
+  });
+  checkProblem(body, 413);
+  console.log('PASS POST /orders oversized payload — 413');
 
   body = await jsonResponse('/orders', 400, {
     method: 'POST',
@@ -106,7 +117,7 @@ async function run() {
   console.log('PASS POST /orders invalid JSON — 400');
 
   body = await jsonResponse('/orders/1', 200);
-  checkOrder(body);
+  checkCase(body);
   assert.equal(body.id, 1);
   console.log('PASS GET /orders/{id} — 200');
 
@@ -128,12 +139,12 @@ async function run() {
       'Content-Type': 'application/json',
       'x-mock-response-code': '401',
     },
-    body: JSON.stringify({ status: 'pending' }),
+    body: JSON.stringify({ case_type_id: 2, department_id: 7, case_status_id: 3 }),
   });
   checkProblem(body, 401);
   console.log('PASS POST /orders unauthenticated — 401');
 
-  console.log('SUCCESS: All 12 Orders API runtime assertions passed against the local contract mock.');
+  console.log('SUCCESS: All 13 Orders API runtime assertions passed against the local CORE_CASE contract mock.');
 }
 
 try {

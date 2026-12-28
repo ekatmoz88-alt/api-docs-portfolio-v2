@@ -1,38 +1,46 @@
 openapi: 3.1.0
 info:
   title: Orders API
-  version: 1.0.0
-  summary: Authenticated API for creating and retrieving orders.
+  version: 1.1.0
+  summary: Authenticated REST adapter for Territory cases.
   description: |
-    A working portfolio API deployed as a Supabase Edge Function.
-    Authenticated users can create orders and retrieve only the orders
-    associated with their own account.
+    A portfolio API implemented as a Supabase Edge Function.
+    The public resource name `/orders` is retained for compatibility, but its
+    records are stored in the adapted `public.cases` table and contain selected
+    fields from the logical `CORE_CASE` entity in the Territory legacy model.
+    Legacy lookup IDs are retained as numeric references; lookup tables are
+    outside the scope of this first API version.
 
-    Supply both the Supabase publishable API key in the apikey header and
-    a Supabase Auth access token in the Authorization: Bearer header.
+    This is an API/database adaptation, not a claim that the Supabase table is
+    a byte-for-byte copy of the historical Oracle table. In particular,
+    `owner_id` is a technical Supabase ownership field and is not the legacy
+    `CORE_CASE.USER_ID`.
+
+    Supply both the Supabase publishable API key in the `apikey` header and
+    a Supabase Auth access token in the `Authorization: Bearer` header.
   contact:
     name: API Documentation
 servers:
   - url: https://ajnslobbgvnsoyezboqa.supabase.co/functions/v1/orders-api
-    description: Live Orders API Edge Function (Supabase, eu-central-1).
+    description: Supabase Edge Function.
 security:
   - apiKeyAuth: []
     bearerAuth: []
 tags:
   - name: Orders
-    description: Create and retrieve orders belonging to the authenticated user.
+    description: REST adapter for CORE_CASE records owned by the authenticated user.
 paths:
   /orders:
     get:
       tags: [Orders]
-      summary: List the current user's orders
-      description: Returns orders owned by the authenticated user, newest first.
+      summary: List the current user's cases
+      description: Returns adapted CORE_CASE records, newest first.
       operationId: listOrders
       parameters:
         - name: limit
           in: query
           required: false
-          description: Maximum number of orders to return (1–100).
+          description: Maximum number of records to return (1–100).
           schema:
             type: integer
             minimum: 1
@@ -41,26 +49,35 @@ paths:
         - name: offset
           in: query
           required: false
-          description: Number of orders to skip.
+          description: Number of records to skip.
           schema:
             type: integer
             minimum: 0
             default: 0
       responses:
         '200':
-          description: The order collection was returned successfully.
+          description: The case collection was returned successfully.
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Order'
+                  $ref: '#/components/schemas/Case'
               examples:
-                orders:
+                cases:
                   value:
                     - id: 1001
-                      status: pending
+                      version: 1
+                      invalid: false
+                      in_checklist: false
+                      case_type_id: 2
+                      department_id: 7
+                      case_status_id: 3
                       created_at: '2026-11-07T10:30:00Z'
+                      invalid_at: null
+                      case_number: 'CASE-2026-001'
+                      archive_case_number: null
+                      description: 'Synthetic demonstration case'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -71,33 +88,31 @@ paths:
           $ref: '#/components/responses/InternalServerError'
     post:
       tags: [Orders]
-      summary: Create an order
-      description: Creates an order for the authenticated user.
+      summary: Create a case
+      description: Creates an adapted CORE_CASE record for the authenticated user.
       operationId: createOrder
       requestBody:
         required: true
-        description: New order details.
+        description: Required legacy reference IDs and optional case attributes.
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/OrderInput'
+              $ref: '#/components/schemas/CaseInput'
             examples:
-              newOrder:
+              newCase:
                 value:
-                  status: pending
+                  case_type_id: 2
+                  department_id: 7
+                  case_status_id: 3
+                  case_number: 'CASE-2026-001'
+                  description: 'Synthetic demonstration case'
       responses:
         '201':
-          description: The order was created successfully.
+          description: The case was created successfully.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
-              examples:
-                createdOrder:
-                  value:
-                    id: 1003
-                    status: pending
-                    created_at: '2026-11-07T10:30:00Z'
+                $ref: '#/components/schemas/Case'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -106,19 +121,25 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '405':
           $ref: '#/components/responses/MethodNotAllowed'
+        '413':
+          description: Request body exceeds 10000 bytes.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
         '500':
           $ref: '#/components/responses/InternalServerError'
   /orders/{id}:
     get:
       tags: [Orders]
-      summary: Get one of the current user's orders
-      description: Returns an order by its numeric identifier. Users cannot retrieve another user's orders.
+      summary: Get one of the current user's cases
+      description: Returns one adapted CORE_CASE record. Users cannot retrieve another user's records.
       operationId: getOrderById
       parameters:
         - name: id
           in: path
           required: true
-          description: Positive integer order identifier.
+          description: Positive integer case identifier.
           schema:
             type: integer
             format: int64
@@ -126,34 +147,21 @@ paths:
           example: 1001
       responses:
         '200':
-          description: The requested order was found.
+          description: The requested case was found.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Order'
-              examples:
-                order:
-                  value:
-                    id: 1001
-                    status: pending
-                    created_at: '2026-11-07T10:30:00Z'
+                $ref: '#/components/schemas/Case'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
-          description: The order does not exist or is not visible to the current user.
+          description: The case does not exist or is not visible to the current user.
           content:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ProblemDetails'
-              examples:
-                orderNotFound:
-                  value:
-                    type: urn:orders-api:problems:404
-                    title: Order not found
-                    status: 404
-                    detail: No order was found for the supplied identifier.
         '405':
           $ref: '#/components/responses/MethodNotAllowed'
         '500':
@@ -171,44 +179,96 @@ components:
       bearerFormat: JWT
       description: Supabase Auth access token for the signed-in user.
   schemas:
-    Order:
+    Case:
       type: object
-      description: An order owned by the authenticated user.
+      description: Adapted representation of selected fields from the logical CORE_CASE entity.
       additionalProperties: false
       properties:
         id:
           type: integer
           format: int64
           minimum: 1
-          description: Server-generated order identifier.
-          examples: [1001]
-        status:
-          $ref: '#/components/schemas/OrderStatus'
+          readOnly: true
+        version:
+          type: integer
+          minimum: 1
+          readOnly: true
+        invalid:
+          type: boolean
+          default: false
+        in_checklist:
+          type: boolean
+          default: false
+        case_type_id:
+          type: integer
+          format: int64
+          minimum: 1
+        department_id:
+          type: integer
+          format: int64
+          minimum: 1
+        case_status_id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: >-
+            API mapping for logical CORE_CASE.CASE_STATUS_ID. The recovered
+            physical inventory uses a different STATUS_ID label; no live
+            Oracle schema was available to resolve the difference.
         created_at:
           type: string
           format: date-time
           readOnly: true
-          description: Timestamp when the order was created.
-      required: [id, status, created_at]
-      examples:
-        - id: 1001
-          status: pending
-          created_at: '2026-11-07T10:30:00Z'
-    OrderInput:
+          description: API mapping of logical CORE_CASE.CREATE_DATE.
+        invalid_at:
+          type: [string, 'null']
+          format: date-time
+        case_number:
+          type: [string, 'null']
+          maxLength: 100
+        archive_case_number:
+          type: [string, 'null']
+          maxLength: 100
+        description:
+          type: [string, 'null']
+          maxLength: 4000
+      required: [id, version, invalid, in_checklist, case_type_id, department_id, case_status_id, created_at, invalid_at, case_number, archive_case_number, description]
+    CaseInput:
       type: object
-      description: Fields accepted when creating an order.
+      description: Fields accepted to create an adapted CORE_CASE record. IDs, owner and version are server-generated or server-controlled.
       additionalProperties: false
       properties:
-        status:
-          $ref: '#/components/schemas/OrderStatus'
-      required: [status]
-      examples:
-        - status: pending
-    OrderStatus:
-      type: string
-      description: Current lifecycle state of the order.
-      enum: [pending, shipped, delivered]
-      examples: [pending]
+        case_type_id:
+          type: integer
+          format: int64
+          minimum: 1
+        department_id:
+          type: integer
+          format: int64
+          minimum: 1
+        case_status_id:
+          type: integer
+          format: int64
+          minimum: 1
+        invalid:
+          type: boolean
+          default: false
+        in_checklist:
+          type: boolean
+          default: false
+        invalid_at:
+          type: [string, 'null']
+          format: date-time
+        case_number:
+          type: [string, 'null']
+          maxLength: 100
+        archive_case_number:
+          type: [string, 'null']
+          maxLength: 100
+        description:
+          type: [string, 'null']
+          maxLength: 4000
+      required: [case_type_id, department_id, case_status_id]
     ProblemDetails:
       type: object
       description: Error response based on RFC 9457 Problem Details.
@@ -228,91 +288,32 @@ components:
       required: [type, title, status, detail]
   responses:
     BadRequest:
-      description: The request body, query parameters, or order identifier are invalid.
+      description: The request body, query parameters, or case identifier are invalid.
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
-          examples:
-            invalidRequest:
-              value:
-                type: urn:orders-api:problems:400
-                title: Invalid request
-                status: 400
-                detail: The request body or query parameters are invalid.
-            invalidOrder:
-              value:
-                type: urn:orders-api:problems:400
-                title: Invalid order
-                status: 400
-                detail: status is required and must be pending, shipped, or delivered. No other fields are accepted.
-            invalidJson:
-              value:
-                type: urn:orders-api:problems:400
-                title: Invalid JSON
-                status: 400
-                detail: The request body must contain valid JSON.
-            invalidOrderId:
-              value:
-                type: urn:orders-api:problems:400
-                title: Invalid order ID
-                status: 400
-                detail: The order ID must be a positive integer.
-            invalidPagination:
-              value:
-                type: urn:orders-api:problems:400
-                title: Invalid pagination
-                status: 400
-                detail: limit must be an integer from 1 to 100 and offset must be a non-negative integer.
     Unauthorized:
       description: A valid Supabase Auth access token was not supplied.
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
-          examples:
-            unauthorized:
-              value:
-                type: urn:orders-api:problems:401
-                title: Unauthorized
-                status: 401
-                detail: A valid Supabase Auth access token is required.
     Forbidden:
-      description: The authenticated user is not allowed to create orders.
+      description: The authenticated user is not allowed to create cases.
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
-          examples:
-            forbidden:
-              value:
-                type: urn:orders-api:problems:403
-                title: Forbidden
-                status: 403
-                detail: The authenticated user is not allowed to create orders.
     MethodNotAllowed:
       description: The HTTP method is not supported for the requested resource.
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
-          examples:
-            methodNotAllowed:
-              value:
-                type: urn:orders-api:problems:405
-                title: Method not allowed
-                status: 405
-                detail: This HTTP method is not supported for the requested resource.
     InternalServerError:
       description: The API could not complete the request because of a server-side error.
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
-          examples:
-            internalError:
-              value:
-                type: urn:orders-api:problems:500
-                title: Internal server error
-                status: 500
-                detail: The request could not be completed.

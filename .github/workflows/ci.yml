@@ -42,6 +42,9 @@ jobs:
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
+      - name: Check Orders API reference page against OpenAPI contract
+        run: npm run check:orders-reference
+
       - name: Test Orders API contract structure and schemas
         run: npm run test:orders-contract
 
