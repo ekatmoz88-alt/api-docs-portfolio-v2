@@ -1,3 +1,5 @@
+// orders-api v2 — с исправлениями (8 FIX-точек: #2, #5, #6, #8, #9, #13, #14, #17)
+// Проверка после вставки: grep -c 'FIX #' <файл>  →  8
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type",
@@ -31,9 +33,14 @@ function getApiKey(): string | null {
   if (keys) {
     try {
       const parsed = JSON.parse(keys);
-      if (typeof parsed.default === "string") return parsed.default;
+      // FIX #6: принимаем .default, .anon или первое строковое значение
+      const candidate =
+        parsed?.default ??
+        parsed?.anon ??
+        Object.values(parsed ?? {}).find((v) => typeof v === "string");
+      if (typeof candidate === "string") return candidate;
     } catch {
-      // Invalid environment configuration is handled by the caller.
+      // Некорректная конфигурация окружения обрабатывается вызывающим кодом.
     }
   }
   return null;
@@ -55,7 +62,7 @@ Deno.serve(async (req: Request) => {
     return problem(401, "Unauthorized", "A valid Supabase access token is required.");
   }
 
-  // Resolve the token to a real Auth user; never trust client-supplied user IDs.
+  // Проверяем токен через Auth; никогда не доверяем клиентскому user ID.
   const authResponse = await fetch(`${supabaseUrl}/auth/v1/user`, {
     headers: { apikey: apiKey, Authorization: authorization },
   });
@@ -70,9 +77,11 @@ Deno.serve(async (req: Request) => {
 
   const url = new URL(req.url);
   const functionPrefix = "/functions/v1/orders-api";
-  const route = url.pathname.startsWith(functionPrefix)
+  const rawRoute = url.pathname.startsWith(functionPrefix)
     ? (url.pathname.slice(functionPrefix.length) || "/")
     : url.pathname;
+  // FIX #8: нормализуем завершающие слэши (кроме корня)
+  const route = rawRoute.length > 1 ? rawRoute.replace(/\/+$/, "") : rawRoute;
 
   const restHeaders = {
     apikey: apiKey,
@@ -84,10 +93,13 @@ Deno.serve(async (req: Request) => {
   if (route === "/orders" && req.method === "GET") {
     const limitText = url.searchParams.get("limit") ?? "50";
     const offsetText = url.searchParams.get("offset") ?? "0";
+    // FIX #14: строгая проверка цифр до Number(), чтобы отсечь "1e2", "0x10", " 50 "
+    if (!/^\d+$/.test(limitText) || !/^\d+$/.test(offsetText)) {
+      return problem(400, "Invalid pagination", "limit must be an integer from 1 to 100 and offset must be a non-negative integer.");
+    }
     const limit = Number(limitText);
     const offset = Number(offsetText);
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100 ||
-        !Number.isInteger(offset) || offset < 0) {
+    if (limit < 1 || limit > 100) {
       return problem(400, "Invalid pagination", "limit must be an integer from 1 to 100 and offset must be a non-negative integer.");
     }
 
@@ -99,12 +111,20 @@ Deno.serve(async (req: Request) => {
     });
     const response = await fetch(`${restUrl}?${query}`, { headers: restHeaders });
     if (!response.ok) {
+      // FIX #17: логируем детали ошибки БД, наружу отдаём непрозрачный 500
+      console.error("orders-api: GET /orders failed", response.status, await response.text());
       return problem(500, "Database error", "The order collection could not be retrieved.");
     }
     return new Response(await response.text(), { status: 200, headers: jsonHeaders });
   }
 
   if (route === "/orders" && req.method === "POST") {
+    // FIX #13: ограничиваем размер тела до парсинга
+    const contentLength = Number(req.headers.get("content-length") ?? "0");
+    if (Number.isFinite(contentLength) && contentLength > 10_000) {
+      return problem(413, "Payload too large", "The request body must not exceed 10000 bytes.");
+    }
+
     let body: unknown;
     try {
       body = await req.json();
@@ -127,16 +147,28 @@ Deno.serve(async (req: Request) => {
       headers: { ...restHeaders, Prefer: "return=representation" },
       body: JSON.stringify({ status }),
     });
-    if (response.status === 401 || response.status === 403) {
+    if (response.status === 401) {
+      // FIX #5: 401 от PostgREST здесь — серверная несогласованность (токен только что проверен)
+      console.error("orders-api: POST /orders got 401 from PostgREST", await response.text());
+      return problem(500, "Server error", "The authentication state could not be propagated to the database.");
+    }
+    if (response.status === 403) {
       return problem(403, "Forbidden", "The authenticated user is not allowed to create orders.");
     }
     if (!response.ok) {
+      console.error("orders-api: POST /orders failed", response.status, await response.text());
       return problem(500, "Database error", "The order could not be created.");
     }
     const rows = await response.json();
+    // FIX #2: защита от пустого/неожиданного ответа PostgREST
+    if (!Array.isArray(rows) || rows.length === 0) {
+      console.error("orders-api: POST /orders returned no representation", JSON.stringify(rows));
+      return problem(500, "Database error", "The order was created but the representation could not be read.");
+    }
     return new Response(JSON.stringify(rows[0]), { status: 201, headers: jsonHeaders });
   }
 
+  // FIX #9: для GET с нечисловым id возвращаем 400, а не 405
   const match = route.match(/^\/orders\/(\d+)$/);
   if (match && req.method === "GET") {
     const id = Number(match[1]);
@@ -150,15 +182,22 @@ Deno.serve(async (req: Request) => {
     });
     const response = await fetch(`${restUrl}?${query}`, { headers: restHeaders });
     if (!response.ok) {
+      console.error("orders-api: GET /orders/:id failed", response.status, await response.text());
       return problem(500, "Database error", "The requested order could not be retrieved.");
     }
     const rows = await response.json();
-    if (!rows.length) {
+    if (!Array.isArray(rows) || !rows.length) {
       return problem(404, "Order not found", `No order was found for ID ${id}.`);
     }
     return new Response(JSON.stringify(rows[0]), { status: 200, headers: jsonHeaders });
   }
 
+  // GET на /orders/<нечисловой id> → 400 (раньше было 405)
+  if (req.method === "GET" && /^\/orders\/[^/]+$/.test(route)) {
+    return problem(400, "Invalid order ID", "The order ID must be a positive integer.");
+  }
+
+  // Остальные методы на существующих путях → 405
   if (route === "/orders" || /^\/orders\/[^/]+$/.test(route)) {
     return problem(405, "Method not allowed", "This HTTP method is not supported for the requested resource.");
   }
