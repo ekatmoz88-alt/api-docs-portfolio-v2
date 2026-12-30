@@ -1,6 +1,8 @@
 title: "Technical Writing & API Portfolio"
 description: "Примеры технической документации, интерактивных панелей и спецификаций API"
+url: "https://ekatmoz88-alt.github.io"
 baseurl: "/api-docs-portfolio-v2"
+permalink: pretty
 theme: jekyll-theme-cayman
 
 markdown: kramdown
