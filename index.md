@@ -229,7 +229,7 @@ permalink: /
       <nav class="side-nav">
         <a class="sub-link" href="{{ '/openapi/' | relative_url }}">Orders API · OpenAPI</a>
         <a class="sub-link" href="{{ '/quickstart/' | relative_url }}">Orders API · Quickstart</a>
-        <a class="sub-link" href="{{ '/synthetic-soap-contract-lab.html' | relative_url }}">Synthetic SOAP Contract Lab</a>
+        <a class="sub-link" href="{{ '/#soap' | relative_url }}">UMMS SOAP Integration</a>
       </nav>
     </aside>
 
@@ -295,36 +295,29 @@ permalink: /
       </section>
 
       <section class="section" id="soap">
-        <div class="section-heading"><span class="section-index">02</span><h2>SOAP и синтетические интеграционные кейсы</h2></div>
-        <p class="section-intro">Публичные SOAP-кейсы используют обезличенные namespace и синтетические данные. Они показывают анализ восстановленных клиентских схем, границы доказательств и тестирование mock-сценариев без обращения к живому сервису.</p>
+        <div class="section-heading"><span class="section-index">02</span><h2>UMMS — исследование SOAP-интеграции и тестовый стенд</h2></div>
+        <p class="section-intro">Один проект, объединяющий анализ SOAP-контрактов, описание клиентских операций и проверку синтетических сценариев. Публичные материалы используют обезличенные структуры и тестовые данные; подключения к реальному UMMS-сервису нет.</p>
         <div class="cards">
           <article class="card">
-            <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Synthetic case study</span></div>
-            <h3>Synthetic SOAP Contract Lab</h3>
-            <p>Демонстрационный каталог SOAP API: вымышленные операции, namespace и XML-примеры. В кейсе показаны пробелы документации, проверка порядка элементов, SOAP Fault и валидация синтетического ответа по XSD.</p>
+            <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Analysis · Documentation · Test tools</span></div>
+            <h3>UMMS SOAP Integration</h3>
+            <p>Исследование структуры SOAP/XML, WSDL/XSD и последовательностей вызовов; документация операций и ограничений контракта; интерактивные сценарии запросов, ответов и SOAP Fault. В составе проекта — браузерный SOAP Explorer для сквозного сценария из четырёх операций и отдельный опубликованный синтетический Test Stand с операциями findRecord, applyChange и rollbackChange.</p>
             <div class="card-links">
-              <a href="{{ '/synthetic-soap-contract-lab.html' | relative_url }}">Открыть синтетический кейс →</a>
-              <a href="https://github.com/ekatmoz88-alt/legacy-soap-test-stand" target="_blank" rel="noopener noreferrer">GitHub stand ↗</a>
-              <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Interactive demo ↗</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="card-icon">SOAP 1.1</span><span class="card-type">Contract mock · E2E workflow</span></div>
-            <h3>Legacy SOAP Integration: Contract Mock &amp; E2E Test Suite</h3>
-            <p>Интерактивный трёхколоночный explorer для четырёх операций: authorize → getPersonCasesInfo → issueNewDocument → rollbackIssueNewDocument. Разделяет подтверждённые XSD-структуры и явно помеченные mock-only расширения; показывает SOAP XML, сохраняет sessionToken и передаёт documentId в rollback внутри браузерной симуляции.</p>
-            <div class="card-links">
-              <span class="chip">SOAP 1.1 / WSDL / XSD</span>
-              <span class="chip">Postman Collection v2.1</span>
-              <span class="chip">11/11 E2E Tests Passed</span>
-              <span class="chip">Schema Extension Mode</span>
+              <a href="{{ '/soap-mock-explorer/' | relative_url }}">Открыть SOAP Explorer →</a>
+              <a href="https://legacy-soap-test-stand.vercel.app/" target="_blank" rel="noopener noreferrer">Открыть опубликованный Test Stand ↗</a>
+              <a href="https://github.com/ekatmoz88-alt/legacy-soap-test-stand" target="_blank" rel="noopener noreferrer">Test Stand · GitHub ↗</a>
+              <a href="{{ '/synthetic-soap-contract-lab.html' | relative_url }}">SOAP/XML: примеры структуры и ошибок →</a>
             </div>
             <div class="card-links" style="margin-top:12px">
-              <a href="{{ '/soap-mock-explorer/' | relative_url }}">Открыть интерактивный SOAP Explorer →</a>
+              <span class="chip">SOAP 1.1 / WSDL / XSD</span>
+              <span class="chip">4-operation browser workflow</span>
+              <span class="chip">3-operation test stand</span>
+              <span class="chip">Synthetic data · no upstream connection</span>
             </div>
           </article>
         </div>
         <div class="note">
-          XML-значения и идентификаторы синтетические. Структуры с пометкой XSD Confirmed соответствуют восстановленным схемам клиентских сборок, но это не доказывает контракт или доступность живого сервиса. Поля Synthetic Mock Extension добавлены только для демонстрации сквозного сценария.
+          Это один объединённый проект с несколькими демонстрационными материалами, а не подключение к реальному UMMS. Все запросы выполняются в синтетической среде. Результаты стенда подтверждают поведение только этих тестовых сценариев.
         </div>
       </section>
 
